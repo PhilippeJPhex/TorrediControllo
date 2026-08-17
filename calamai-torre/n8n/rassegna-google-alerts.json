@@ -1,0 +1,129 @@
+{
+  "name": "Rassegna — Google Alerts → Torre di Controllo",
+  "nodes": [
+    {
+      "parameters": {
+        "feedUrl": "https://www.google.com/alerts/feeds/YOUR_USER_ID/YOUR_FEED_ID",
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyX",
+              "value": 30,
+              "unit": "minutes"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.rssFeedReadTrigger",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        0
+      ],
+      "id": "rss-trigger-calamai",
+      "name": "Google Alert — Orologi Calamai"
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "title",
+              "type": "string",
+              "value": "={{ $json.title }}"
+            },
+            {
+              "id": "a2",
+              "name": "url",
+              "type": "string",
+              "value": "={{ $json.link }}"
+            },
+            {
+              "id": "a3",
+              "name": "source",
+              "type": "string",
+              "value": "=Google Alerts"
+            },
+            {
+              "id": "a4",
+              "name": "date",
+              "type": "string",
+              "value": "={{ (() => { const raw = $json.isoDate || $json.pubDate; return raw ? new Date(raw).toISOString().slice(0,10) : $now.toFormat('yyyy-MM-dd'); })() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -160,
+        0
+      ],
+      "id": "set-map-mention",
+      "name": "Mappa campi menzione"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://TUO-DOMINIO.vercel.app/api/ingest",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-ingest-key",
+              "value": "={{ $env.INGEST_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"mentions\": [ { \"title\": $json.title, \"url\": $json.url, \"source\": $json.source, \"date\": $json.date } ] } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        80,
+        0
+      ],
+      "id": "http-ingest",
+      "name": "POST /api/ingest"
+    }
+  ],
+  "connections": {
+    "Google Alert — Orologi Calamai": {
+      "main": [
+        [
+          {
+            "node": "Mappa campi menzione",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mappa campi menzione": {
+      "main": [
+        [
+          {
+            "node": "POST /api/ingest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
