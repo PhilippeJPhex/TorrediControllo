@@ -8,7 +8,7 @@ export default async function handler(req, res) {
   if (!prompt) return res.status(400).json({ error: "prompt mancante" });
 
   const body = {
-    model: "claude-sonnet-4-6",
+    model: "claude-sonnet-5",
     max_tokens: Math.min(4000, maxTokens),
     messages: [{ role: "user", content: prompt }],
   };
