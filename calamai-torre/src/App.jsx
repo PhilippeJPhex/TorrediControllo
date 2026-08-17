@@ -33,6 +33,18 @@ const KPI_DEFS = [
 
 const DEFAULT_COMPETITORS = ["Unimatic", "Furlan Marri", "Venezianico", "Baltic"];
 
+const CHANNEL_DEFS = [
+  { id: "instagram", label: "Instagram" },
+  { id: "youtube", label: "YouTube" },
+  { id: "stampa", label: "Stampa & PR" },
+  { id: "newsletter", label: "Newsletter / Email" },
+  { id: "evento", label: "Eventi & Fiere" },
+  { id: "sito", label: "Sito & SEO" },
+  { id: "community", label: "Community & Forum" },
+  { id: "rivenditori", label: "Rivenditori & B2B" },
+];
+const channelLabel = (id) => CHANNEL_DEFS.find((c) => c.id === id)?.label || id || "Non specificato";
+
 const BRAND_CONTEXT = `Orologi Calamai è un microbrand artigianale di orologi con sede a Fiesole (Toscana). Casse ricavate da acciaio di turbine aeronautiche militari (F-104 Starfighter, Panavia Tornado). Tre generazioni di tradizione familiare. Tagline: "Dal cielo al polso". Modelli: G50 Freccia (varianti blu, stone, marrone), MKIV (bianco, nero). Vendita diretta con "conto visione" gratuito. Fondatore e voce del brand: Francesco Calamai. Fase attuale: lancio comunicazione, notorietà molto bassa, budget contenuto.`;
 
 const uid = () => Math.random().toString(36).slice(2, 10);
@@ -228,10 +240,10 @@ export default function App() {
         return `## ${s.label} (calore attuale: ${h.toFixed(1)}, half-life ${s.halfLifeDays}gg)\n${recent}`;
       }).join("\n\n");
       const kpiTxt = data.kpis.slice(-12).map((k) => `${k.date} ${KPI_DEFS.find((d) => d.id === k.id)?.label}: ${k.value}`).join("\n") || "nessun KPI registrato";
-      const prevPlan = data.plans[0]?.items?.slice(0, 7).map((i) => `- [${i.category}] ${i.action}`).join("\n") || "nessuno";
+      const prevPlan = data.plans[0]?.items?.slice(0, 7).map((i) => `- [${i.category}/${i.channel || "?"}] ${i.action}`).join("\n") || "nessuno";
 
       const txt = await callClaude(
-        `${BRAND_CONTEXT}\n\nOggi è ${new Date().toISOString().slice(0, 10)}. Sei un PR manager con 20 anni di esperienza nel lusso artigianale.\n\nStato attività per stakeholder:\n${snapshot}\n\nKPI recenti:\n${kpiTxt}\n\nPiano precedente (evita di ripetere identico ciò che era già pianificato, salvo sia ancora la priorità giusta):\n${prevPlan}\n\nPer OGNI categoria di stakeholder, proponi LA prossima azione concreta e QUANDO farla. Priorità alle categorie più fredde. Rispondi SOLO con JSON puro:\n{"items":[{"category":"<id tra: ${STAKEHOLDER_DEFS.map((s) => s.id).join(", ")}>","action":"<azione concreta, max 20 parole>","when":"<es. entro 7 giorni / settimana del 20 lug>","priority":<1-3, 1=urgente>}]}`,
+        `${BRAND_CONTEXT}\n\nOggi è ${new Date().toISOString().slice(0, 10)}. Sei un PR manager con 20 anni di esperienza nel lusso artigianale.\n\nStato attività per stakeholder:\n${snapshot}\n\nKPI recenti:\n${kpiTxt}\n\nPiano precedente (evita di ripetere identico ciò che era già pianificato, salvo sia ancora la priorità giusta):\n${prevPlan}\n\nPer OGNI categoria di stakeholder, proponi LA prossima azione concreta, SU QUALE CANALE/PIATTAFORMA va eseguita e QUANDO farla. Priorità alle categorie più fredde. Il canale deve essere quello reale su cui l'azione avviene (es. un pitch a un giornalista è "stampa", un post è "instagram", una fiera è "evento"), non lo stakeholder target. Rispondi SOLO con JSON puro:\n{"items":[{"category":"<id tra: ${STAKEHOLDER_DEFS.map((s) => s.id).join(", ")}>","channel":"<id tra: ${CHANNEL_DEFS.map((c) => c.id).join(", ")}>","action":"<azione concreta, max 20 parole>","when":"<es. entro 7 giorni / settimana del 20 lug>","priority":<1-3, 1=urgente>}]}`,
         false, 1800
       );
       const j = extractJSON(txt);
@@ -276,8 +288,10 @@ export default function App() {
         setIspoProgress(`Analisi ${bi + 1}/${data.competitors.length}: ${brand}…`);
         let research = "";
         try {
+          const today = new Date().toISOString().slice(0, 10);
+          const oneYearAgo = new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10);
           research = await callClaude(
-            `Sei un analista di competitive intelligence per il settore orologiero. Cerca sul web le attività di comunicazione e marketing RECENTI (ultimi 6-12 mesi) del brand orologiero "${brand}". Fai più ricerche mirate: collaborazioni e edizioni speciali, uscite stampa e recensioni, campagne social e community, eventi e fiere, lanci di prodotto.\n\nPer OGNI singola attività trovata, riporta con la massima specificità possibile:\n- COSA esattamente (meccanica: che tipo di collab/campagna/lancio, quanti pezzi, che prezzo se noto)\n- CHI è coinvolto (nome del partner, della testata, del designer, dell'evento)\n- QUANDO (data o mese preciso dalle fonti) e durata/stato\n- DOVE (canali: IG, YouTube, stampa specifica; mercati geografici)\n- Segnali di risultato se presenti (sold out, tempi di esaurimento, copertura ottenuta, numeri citati)\n\nNON generalizzare in strategie ("puntano sulle collaborazioni") — voglio i fatti specifici, uno per uno, con nomi e date. Se una informazione non c'è nelle fonti, dillo. Rispondi in italiano.`,
+            `Sei un analista di competitive intelligence per il settore orologiero. Oggi è ${today}. Cerca sul web le attività di comunicazione e marketing del brand orologiero "${brand}" pubblicate ESCLUSIVAMENTE tra ${oneYearAgo} e ${today} (ultimi 12 mesi). Scarta e ignora qualsiasi attività antecedente a ${oneYearAgo}, anche se rilevante: se una fonte non riporta una data verificabile in questa finestra, non includerla. Fai più ricerche mirate e datate: collaborazioni e edizioni speciali, uscite stampa e recensioni, campagne social e community, eventi e fiere, lanci di prodotto — dando priorità alle notizie più recenti all'interno della finestra.\n\nPer OGNI singola attività trovata, riporta con la massima specificità possibile:\n- COSA esattamente (meccanica: che tipo di collab/campagna/lancio, quanti pezzi, che prezzo se noto)\n- CHI è coinvolto (nome del partner, della testata, del designer, dell'evento)\n- QUANDO (data o mese preciso dalle fonti, DEVE cadere entro gli ultimi 12 mesi) e durata/stato\n- DOVE (canali: IG, YouTube, stampa specifica; mercati geografici)\n- Segnali di risultato se presenti (sold out, tempi di esaurimento, copertura ottenuta, numeri citati)\n\nNON generalizzare in strategie ("puntano sulle collaborazioni") — voglio i fatti specifici, uno per uno, con nomi e date verificabili nella finestra richiesta. Se una informazione non c'è nelle fonti, dillo. Rispondi in italiano.`,
             true, 3000
           );
         } catch (e) {
@@ -632,16 +646,29 @@ export default function App() {
                   if (!items.length) return null;
                   const plabel = p === 1 ? "Priorità alta" : p === 2 ? "Priorità media" : "In seguito";
                   const pcolor = p === 1 ? T.red : p === 2 ? T.amber : T.grey;
+                  const byChannel = {};
+                  items.forEach((it) => { const k = it.channel || "_"; (byChannel[k] = byChannel[k] || []).push(it); });
+                  const channelKeys = Object.keys(byChannel).sort((a, b) => channelLabel(a).localeCompare(channelLabel(b)));
                   return (
                     <div key={p} style={{ marginBottom: 20 }}>
                       <div style={{ ...S.mono, fontSize: 11, color: pcolor, fontWeight: 700, marginBottom: 8 }}>{plabel}</div>
-                      {items.map((it, i) => (
-                        <div key={i} style={{ ...S.card, padding: "12px 16px", marginBottom: 8, borderLeft: `3px solid ${pcolor}`, display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-                          <div>
-                            <div style={{ ...S.mono, fontSize: 9, color: T.grey }}>{STAKEHOLDER_DEFS.find((s) => s.id === it.category)?.label || it.category}</div>
-                            <div style={{ fontSize: 14, marginTop: 3 }}>{it.action}</div>
-                          </div>
-                          <div style={{ ...S.mono, fontSize: 10, color: T.inkSoft, alignSelf: "center", whiteSpace: "nowrap" }}>{it.when}</div>
+                      {channelKeys.map((ck) => (
+                        <div key={ck} style={{ marginBottom: 10 }}>
+                          {channelKeys.length > 1 && (
+                            <div style={{ ...S.mono, fontSize: 9, color: T.inkSoft, margin: "6px 0 4px" }}>{ck === "_" ? "Canale non specificato" : channelLabel(ck)}</div>
+                          )}
+                          {byChannel[ck].map((it, i) => (
+                            <div key={i} style={{ ...S.card, padding: "12px 16px", marginBottom: 8, borderLeft: `3px solid ${pcolor}`, display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+                              <div>
+                                <div style={{ ...S.mono, fontSize: 9, color: T.grey, display: "flex", gap: 6, flexWrap: "wrap" }}>
+                                  <span>{STAKEHOLDER_DEFS.find((s) => s.id === it.category)?.label || it.category}</span>
+                                  {it.channel && <span style={{ border: `1px solid ${T.line}`, borderRadius: 10, padding: "1px 8px" }}>{channelLabel(it.channel)}</span>}
+                                </div>
+                                <div style={{ fontSize: 14, marginTop: 3 }}>{it.action}</div>
+                              </div>
+                              <div style={{ ...S.mono, fontSize: 10, color: T.inkSoft, alignSelf: "center", whiteSpace: "nowrap" }}>{it.when}</div>
+                            </div>
+                          ))}
                         </div>
                       ))}
                     </div>
@@ -658,7 +685,7 @@ export default function App() {
                     <div style={{ ...S.mono, fontSize: 10, color: T.grey, marginBottom: 6 }}>{fmtDT(pl.generatedAt)}</div>
                     {pl.items.map((it, i) => (
                       <div key={i} style={{ fontSize: 12, padding: "4px 0", borderTop: i ? `1px solid ${T.line}` : "none" }}>
-                        <span style={{ ...S.mono, fontSize: 8, color: T.grey }}>{STAKEHOLDER_DEFS.find((s) => s.id === it.category)?.label || it.category}</span> — {it.action} <span style={{ color: T.grey }}>({it.when})</span>
+                        <span style={{ ...S.mono, fontSize: 8, color: T.grey }}>{STAKEHOLDER_DEFS.find((s) => s.id === it.category)?.label || it.category}{it.channel ? ` · ${channelLabel(it.channel)}` : ""}</span> — {it.action} <span style={{ color: T.grey }}>({it.when})</span>
                       </div>
                     ))}
                   </div>
