@@ -38,7 +38,7 @@ La famiglia G vale più delle altre: un limite che dichiarate voi è un asset di
 | V3 | Non documentabile | Vero ma senza prova. Il limite va scritto dentro la frase, non nascosto |
 | V4 | Da non dire | Indifendibile. Non si pubblica, si riscrive dal fatto verificabile sotto |
 
-Un asset V4 non genera mai un micro topic. È una regola fissa del sistema, non un'opinione: se un asset è V4, il pulsante "Genera micro topic" resta disabilitato.
+Un asset V4 non genera mai un micro topic. È una regola fissa del sistema: se un asset è V4, il pulsante "Genera micro topic" resta disabilitato.
 
 ### Metodo per avere sempre nuove idee sugli asset
 
@@ -100,7 +100,7 @@ La lente è l'angolo narrativo con cui si guarda un pilastro. Lo stesso pilastro
 | L5 | Obiezione | Si parte da una critica o un dubbio ricevuto, e si risponde |
 | L6 | Digressione | Ciò che sta intorno al brand, non il brand stesso |
 
-Esempio: Pilastro **P1 Materia** con lente **L2 Dettaglio** = la macro del numero di matricola inciso sul fondello, senza spiegazione intorno (è il primo topic seed del sistema). Lo stesso pilastro P1 con lente **L5 Obiezione** sarebbe invece: "un numero inciso lo incide chiunque, come sappiamo che è vero" seguito dalla risposta sul registro matricole.
+Esempio: Pilastro **P1 Materia** con lente **L2 Dettaglio** = la macro del numero di matricola inciso sul fondello, senza spiegazione intorno. Lo stesso pilastro P1 con lente **L5 Obiezione** sarebbe invece: "un numero inciso lo incide chiunque, come sappiamo che è vero" seguito dalla risposta sul registro matricole.
 
 ---
 
@@ -108,32 +108,57 @@ Esempio: Pilastro **P1 Materia** con lente **L2 Dettaglio** = la macro del numer
 
 Un micro topic non è pubblicabile finché non supera tutti e cinque i test (a meno che non sia bloccato manualmente o sia livello V4, che non passa mai). Ogni test controlla un campo del topic.
 
-| Test | Campo | Cosa verifica | Se fallisce |
-|---|---|---|---|
-| **Fatto** | `fatto` | C'è un elemento misurabile: un numero, una data, un nome proprio, un luogo | Frase generica, senza niente di verificabile |
-| **Inverso** | `valore` | Il valore implicito è una scelta reale, non una virtù generica ("qualità", "passione") | Se il contrario del valore dichiarato è assurdo, il valore è vuoto |
-| **Target** (ex "Specchio") | `specchio` | Descrive una postura verso il mondo, non un dato demografico ("uomo 35-45 anni" non vale) | Target scritto come scheda anagrafica invece che come atteggiamento |
-| **Obiezione** | `obiezione` + `risposta` | C'è la critica nella sua forma peggiore, e una risposta con un fatto (non "ci mettiamo passione") | Obiezione addolcita, o risposta senza fatto |
-| **Destinazione** | `destinazione` | Esiste una pagina del sito che dà la risposta lunga | Nessuna pagina di destinazione indicata |
+### Test 1 — Fatto
 
-Il campo **Target** era etichettato "Specchio" nella prima versione: stesso campo, stesso comportamento, solo il nome mostrato in interfaccia è cambiato.
+**Cosa verifica:** che ci sia almeno un elemento misurabile e verificabile — un numero, una data, un nome proprio, un luogo. Non basta un'affermazione, serve un ancoraggio alla realtà.
 
-Nota: il campo **Senso dominante** (suono, immagine, testo-documento, voce, gesto) non è uno dei cinque test — è un campo libero di supporto alla produzione, non blocca la pubblicazione. È in valutazione se toglierlo: se non lo usate mai in fase di scrittura, si può rimuovere senza toccare la logica dei cinque test. Va deciso esplicitamente, perché i topic già salvati hanno questo campo valorizzato.
+- ✅ **Passa:** "Sul fondello di ogni orologio è inciso il numero di matricola dello specifico disco di turbina General Electric da cui è stata ricavata la cassa." — c'è un nome proprio (General Electric) e un dato concreto (numero di matricola).
+- ❌ **Non passa:** "Il nostro brand è fatto con grande cura e passione." — nessun numero, nessun nome, nessun dato verificabile.
+
+### Test 2 — Inverso
+
+**Cosa verifica:** che il valore dichiarato (campo "Valore") sia una scelta reale, non un'ovvietà universale. Il nome viene dal metodo di verifica: si prende il valore e se ne immagina il contrario. Se il contrario è assurdo — nessun brand al mondo lo direbbe mai — allora il valore originale non è una scelta, è uno slogan vuoto che chiunque potrebbe scrivere.
+
+- ✅ **Passa:** "Un oggetto deve poter dimostrare ciò che dichiara, non chiedere di essere creduto." Il contrario — "un oggetto può chiedere di essere creduto sulla parola, senza prova" — è un modo di lavorare reale, che molti brand adottano davvero. Essendo un'alternativa concreta e praticabile, il valore di partenza è una scelta vera.
+- ❌ **Non passa:** "Ci mettiamo qualità in ogni pezzo." Il contrario — "mettiamo scarsa qualità in ogni pezzo" — è assurdo, nessuno lo direbbe mai. Se il contrario è impensabile, il valore non distingue nulla: è generico.
+
+Parole come "qualità", "passione", "eccellenza", "cura", "amore", "unicità", "tradizione" fanno scattare il fallimento del test in automatico, perché sono quasi sempre di questo tipo.
+
+### Test 3 — Target
+
+**Cosa verifica:** che il campo "Target" descriva una postura verso il mondo — un atteggiamento, un modo di stare rispetto a un tema — e non un dato demografico. Attenzione: nonostante il nome, questo test respinge esplicitamente età, genere, reddito e fascia di popolazione. Non è un target pubblicitario classico, è la descrizione di chi trova rilevante quel fatto specifico.
+
+- ✅ **Passa:** "Chi ha imparato a diffidare delle storie di marca e verifica prima di comprare." — descrive un atteggiamento, non un profilo anagrafico.
+- ❌ **Non passa:** "Uomo, 35-50 anni, reddito medio-alto." — è una scheda demografica, non una postura. Il test lo blocca sempre.
+
+### Test 4 — Obiezione
+
+**Cosa verifica:** due cose insieme — che l'obiezione sia scritta nella sua forma più critica possibile, e che la risposta contenga un fatto reale, non una frase di circostanza.
+
+- ✅ **Passa:** Obiezione: "Un numero inciso lo incide chiunque. Come faccio a sapere che corrisponde davvero a quel disco?" Risposta: "Mostriamo il registro che lega matricola ed esemplari, e lo rendiamo disponibile a chi lo chiede." — la risposta cita un fatto concreto (il registro).
+- ❌ **Non passa:** Risposta: "Ci mettiamo il cuore in quello che facciamo." — non risponde con un fatto, è una frase vuota. Il test blocca automaticamente risposte con "cuore", "amore", "passione", "ci crediamo".
+
+### Test 5 — Destinazione
+
+**Cosa verifica:** che esista una pagina del sito a cui rimandare per la risposta lunga. Un contenuto social apre una domanda, il sito la chiude.
+
+- ✅ **Passa:** "/fusione" — una pagina esiste ed è indicata.
+- ❌ **Non passa:** campo vuoto — nessun posto dove approfondire.
 
 ---
 
-## 5. SLOT — le quattro rubriche mensili
+## 5. Le quattro rubriche mensili
 
-Ogni mese ha quattro uscite fisse, una a settimana. Non sono "quando pubblicare" a caso: ogni slot ha un ruolo diverso nel mese.
+Ogni mese ha quattro uscite fisse, una a settimana. Ogni rubrica ha un ruolo diverso, non sono intercambiabili.
 
-| Slot | Settimana | Ruolo | Lente tipica |
+| Rubrica | Settimana | Ruolo | Cadenza reale del contenuto forte |
 |---|---|---|---|
-| **PERCHÉ del mese** | 1 | Il topic principale, l'ancora. Un fatto e il suo perché. Articolo diario + reel, poi tagliato nella cascata su tutti gli altri formati | Dettaglio o Cronaca |
-| **Rapporti di Volo** | 2 | Parla qualcun altro al posto vostro: cliente, artigiano, pilota, recensore | Voce terza (L3) |
-| **Fonderia** | 3 | Cosa sta succedendo ora, in presa diretta, in officina o fonderia | Cronaca (L1) |
-| **Hangar** | 4 | Lo slot più libero: archivio (com'era prima) o digressione (il mondo intorno) | Archivio (L4) o Digressione (L6) |
+| **PERCHÉ del mese** | 1 | Il topic principale del mese: un fatto e il suo perché. Articolo diario + reel, poi tagliato in tutti gli altri formati | Ogni mese: è l'ancora, va sempre prodotta |
+| **Rapporti di Volo** | 2 | Parla qualcun altro al posto vostro: cliente, artigiano, pilota, recensore | Ogni mese, se c'è un'interazione recente da raccontare; altrimenti si ripesca dallo storico contatti |
+| **Officina** | 3 | Cronaca dal presente: lavorazione, finitura, scarti, il lavoro ordinario di bottega | Settimanale come formato, ma il contenuto forte (la colata vera e propria) è raro: 2-3 lanci l'anno. Le altre settimane si racconta il lavoro corrente, non la fusione |
+| **Hangar** | 4 | Il contenuto più libero: archivio (com'era prima) o digressione (il mondo intorno) | Ogni mese, alternando le due modalità |
 
-Regola pratica: solo il primo slot (PERCHÉ del mese) richiede lavoro di produzione vero. Gli altri tre si alimentano di materiale che arriva comunque nel corso del mese, a patto che qualcuno lo raccolga (interviste rapide, foto di cantiere, materiale d'archivio).
+Punto chiave sulla rubrica Officina: non aspettatevi una colata ogni mese, perché non succede. La rubrica settimanale resta fissa nel calendario, ma il materiale cambia natura — quasi sempre lavoro quotidiano (lucidatura, montaggio, controllo qualità), raramente (2-3 volte l'anno) l'evento della fusione. Quando capita l'evento, diventa il PERCHÉ del mese di quel periodo, non solo lo slot Officina.
 
 Lo slot è un campo del micro topic (`t.slot`), indipendente da pilastro e lente: un topic ha sempre un pilastro, una lente e uno slot, tre scelte separate.
 
@@ -150,27 +175,21 @@ Una casella si popola in due modi:
 1. **Pubblicazione effettiva**: quando un micro topic passa a stato "pubblicato" (pulsante "Segna come pubblicato"), la coppia pilastro+lente+data entra nell'archivio `pubblicazioni`.
 2. **Programmazione**: un micro topic con stato "programmato" (non ancora pubblicato, ma con pilastro, lente e data assegnati) occupa già la casella in anteprima, per evitare di programmare due contenuti sulla stessa combinazione nello stesso periodo.
 
+Non tutti i contenuti pubblicati devono avere pilastro e lente assegnati: solo i micro topic pensati per occupare una casella della matrice. Un repost, un promemoria, un contenuto informale possono restare fuori dal tracciamento.
+
 ### Il raffreddamento a 365 giorni
 
 Una casella usata resta "calda" (non riutilizzabile) per 365 giorni dalla data di pubblicazione. Passato l'anno diventa "fredda" (riutilizzabile). Una casella mai toccata è "libera".
 
 - **Libera** (bordo tratteggiato): nessun contenuto ha mai usato questa combinazione. Cliccabile, crea subito un nuovo micro topic con quel pilastro e quella lente.
 - **Calda** (colorata, mostra i mesi mancanti): usata negli ultimi 12 mesi. Non cliccabile: il sistema impedisce di ripetere la stessa combinazione troppo presto.
-- **Fredda** (riutilizzabile): erano passati più di 365 giorni dall'ultimo uso. Cliccabile di nuovo.
+- **Fredda** (riutilizzabile): sono passati più di 365 giorni dall'ultimo uso. Cliccabile di nuovo.
 
 ### Perché esiste
 
 Il raffreddamento serve a evitare che il brand ripeta sempre la stessa accoppiata argomento/angolo (es. sempre "Materia raccontata in Cronaca") solo perché è la più facile da scrivere. Costringe a variare: se una casella è calda, bisogna scegliere un'altra lente per lo stesso pilastro, o un altro pilastro per la stessa lente.
 
-### Esempio pratico
-
-Il seed del sistema contiene questi usi:
-
-- **P1 (Materia) × L2 (Dettaglio)**: la macro del numero di matricola. Se oggi volete un altro contenuto su Materia, questa casella è calda: dovete scegliere Materia con un'altra lente (es. L5 Obiezione, "un numero inciso lo incide chiunque...") oppure un altro pilastro con Dettaglio.
-- **P2 (Processo) × L1 (Cronaca)**: la fusione a cera persa raccontata in presa diretta.
-- **P6 (Prodotto) × L5 (Obiezione)**: "allora è un assemblatore come tutti gli altri" e la risposta sul calibro terzo.
-
-La casella libera più semplice da riempire subito, guardando la matrice di base: **P3 (Persone) × L3 (Voce terza)** — non ancora usata, e coincide esattamente con lo slot "Rapporti di Volo".
+Per il piano completo delle 42 caselle, con un esempio concreto per ognuna e una proposta di calendario annuale, vedi il documento separato `ROTTA-MATRICE-ANNUALE.md`.
 
 ---
 
@@ -195,4 +214,4 @@ Il **quaderno delle domande** è un ingresso parallelo: una domanda ricevuta da 
 
 ## 8. Decisioni aperte
 
-- **Senso dominante**: campo di supporto, non bloccante. Da confermare se tenerlo o rimuoverlo — i topic esistenti nel seed lo hanno già valorizzato ("Immagine + documento", "Suono", "Testo-documento").
+- **Senso dominante**: campo libero (suono, immagine, testo-documento, voce, gesto), non fa parte dei cinque test e non blocca la pubblicazione. Valutare se toglierlo: se non viene usato in fase di scrittura, si può rimuovere.

@@ -1,0 +1,115 @@
+# Rotta — Matrice: tutti gli esempi e un anno di calendario
+
+Riferimento operativo per riempire la Matrice (7 Pilastri × 6 Lenti = 42 caselle). Prima parte: un esempio concreto per ognuna delle 42 combinazioni possibili. Seconda parte: una proposta di calendario su 12 mesi che le distribuisce rispettando il raffreddamento di 365 giorni (nessuna casella si ripete nell'anno).
+
+---
+
+## 1. Le 42 caselle, un esempio per ciascuna
+
+### P1 — Materia
+
+| Lente | Esempio concreto |
+|---|---|
+| L1 Cronaca | Arrivo in officina di un nuovo lotto di dischi di turbina da lavorare |
+| L2 Dettaglio | Macro del numero di matricola inciso sul fondello |
+| L3 Voce terza | Il fornitore che recupera i dischi di turbina racconta da dove arrivano |
+| L4 Archivio | Come si sceglieva il materiale nei primi prototipi, prima del protocollo attuale |
+| L5 Obiezione | "Non è solo acciaio riciclato spacciato per aeronautico?" — confronto con la lega originale |
+| L6 Digressione | Cosa succede a un disco di turbina dismesso che non diventa un orologio |
+
+### P2 — Processo
+
+| Lente | Esempio concreto |
+|---|---|
+| L1 Cronaca | La colata a cera persa, ripresa in diretta (evento raro: 2-3 volte l'anno) |
+| L2 Dettaglio | Macro della cera che cola nello stampo |
+| L3 Voce terza | Il fonditore racconta come riconosce quando la lega è pronta |
+| L4 Archivio | Come si lavorava prima di adottare la microfusione a cera persa |
+| L5 Obiezione | "Perché la fusione e non una barra lavorata dal pieno?" |
+| L6 Digressione | La microfusione a cera persa nell'artigianato toscano, fuori dall'orologeria |
+
+### P3 — Persone
+
+| Lente | Esempio concreto |
+|---|---|
+| L1 Cronaca | Una giornata di Francesco in officina questa settimana |
+| L2 Dettaglio | Le mani di Manfredi che regolano un movimento |
+| L3 Voce terza | Un cliente racconta l'incontro con Francesco al ritiro dell'orologio |
+| L4 Archivio | Giosuè Calamai, la prima generazione: foto e storia |
+| L5 Obiezione | "Un microbrand a conduzione familiare può garantire assistenza nel tempo?" |
+| L6 Digressione | Cosa fanno Francesco e Manfredi quando non lavorano l'acciaio: il volo |
+
+### P4 — Archivio
+
+| Lente | Esempio concreto |
+|---|---|
+| L1 Cronaca | Ritrovamento di un nuovo documento o foto d'archivio questo mese |
+| L2 Dettaglio | Primo piano su un singolo documento (matricola di un F-104 specifico) |
+| L3 Voce terza | Un pilota o un tecnico aeronautico commenta un pezzo d'archivio |
+| L4 Archivio | Perché il nome G50, se non era il migliore della sua serie |
+| L5 Obiezione | "Raccontare aerei militari non stona con un prodotto quotidiano?" |
+| L6 Digressione | Storia generale del Panavia Tornado o dell'F-104, senza nominare Calamai |
+
+### P5 — Metodo
+
+| Lente | Esempio concreto |
+|---|---|
+| L1 Cronaca | Un conto visione concluso questo mese: cosa è successo |
+| L2 Dettaglio | Il singolo passaggio del contratto che spiega la garanzia |
+| L3 Voce terza | Un cliente racconta l'esperienza del conto visione |
+| L4 Archivio | Come è cambiata la politica di vendita dai primi ordini a oggi |
+| L5 Obiezione | "Nessun deposito, nessuna garanzia richiesta: non è rischioso per voi?" |
+| L6 Digressione | Come funziona il "conto visione" nel mondo dell'arte o dell'antiquariato |
+
+### P6 — Prodotto
+
+| Lente | Esempio concreto |
+|---|---|
+| L1 Cronaca | Assemblaggio finale di un lotto G50 questa settimana |
+| L2 Dettaglio | Macro di un singolo dettaglio di design (lancetta, quadrante) |
+| L3 Voce terza | Recensione di un rivenditore o della stampa su una variante specifica |
+| L4 Archivio | Differenze tra il primo G50 e la versione attuale |
+| L5 Obiezione | "È solo un assemblatore, il movimento non è vostro" |
+| L6 Digressione | Tendenze di design nell'orologeria da microbrand, senza citare Calamai |
+
+### P7 — Mondo
+
+| Lente | Esempio concreto |
+|---|---|
+| L1 Cronaca | Una fiera o un evento di artigianato toscano a cui hanno partecipato questo mese |
+| L2 Dettaglio | Un singolo gesto artigianale toscano, non legato all'orologio |
+| L3 Voce terza | Un artigiano fiesolano di un altro mestiere racconta il proprio lavoro |
+| L4 Archivio | La tradizione artigiana di Fiesole prima del brand |
+| L5 Obiezione | "Cosa c'entra la cultura aeronautica con l'artigianato toscano?" |
+| L6 Digressione | Cultura aeronautica generale (piloti, aerei storici), senza riferimenti al prodotto |
+
+---
+
+## 2. Proposta di calendario su 12 mesi
+
+Regola di base: **non ogni settimana produce una casella nuova in Matrice.** Solo i contenuti pensati come argomento+angolo dedicato (soprattutto il PERCHÉ del mese) occupano una casella. Rapporti di Volo e Officina, nella maggior parte dei mesi, restano contenuto informale — reale e valido, ma non tracciato come nuova combinazione. Questo calendario usa 30 delle 42 caselle nel primo anno: le altre 12 restano di riserva per il secondo anno o per contenuti extra.
+
+I due eventi reali di fonderia (colata) sono posizionati a Marzo e Settembre, in linea con la cadenza reale di 2-3 lanci l'anno.
+
+| Mese | PERCHÉ del mese (Sett. 1) | Rapporti di Volo (Sett. 2) | Officina (Sett. 3) | Hangar (Sett. 4) |
+|---|---|---|---|---|
+| Gennaio | **P1×L2** — macro matricola sul fondello | **P3×L3** — cliente racconta incontro con Francesco | Informale — lavoro ordinario di bottega | **P1×L6** — cosa succede a un disco dismesso |
+| Febbraio | **P6×L5** — "è solo un assemblatore" | Informale — repost recensione stampa | Informale | **P6×L4** — primo G50 vs versione attuale |
+| Marzo | **P2×L1** — colata a cera persa (evento) | **P6×L3** — recensione rivenditore | Evento fonderia (coincide col PERCHÉ del mese) | **P2×L6** — microfusione nell'artigianato toscano |
+| Aprile | **P5×L5** — "nessuna garanzia, non è rischioso?" | Informale | Informale | **P5×L6** — parallelo col conto visione nell'arte |
+| Maggio | **P4×L4** — perché il nome G50 | **P5×L3** — cliente racconta il conto visione | Informale | **P7×L6** — cultura aeronautica generale |
+| Giugno | **P3×L1** — una giornata di Francesco in officina | Informale | Informale | **P3×L6** — Francesco e Manfredi quando non lavorano l'acciaio |
+| Luglio | **P7×L5** — "cosa c'entra l'aeronautica con l'artigianato?" | **P1×L3** — il fornitore dei dischi di turbina racconta | Informale | **P1×L4** — come si sceglieva il materiale nei primi prototipi |
+| Agosto | **P1×L5** — "è solo acciaio riciclato spacciato per aeronautico?" | Informale | Informale | **P4×L6** — storia del Panavia Tornado / F-104 |
+| Settembre | **P2×L3** — il fonditore racconta la seconda colata dell'anno | Informale (coincide con l'evento) | Evento fonderia (coincide col PERCHÉ del mese) | **P6×L6** — tendenze di design nei microbrand |
+| Ottobre | **P6×L2** — macro di un dettaglio di design | **P4×L3** — un pilota commenta un pezzo d'archivio | Informale | **P5×L4** — come è cambiata la politica di vendita |
+| Novembre | **P4×L5** — "raccontare aerei militari non stona?" | **P7×L3** — un artigiano fiesolano racconta il suo mestiere | Informale | **P7×L4** — la tradizione artigiana di Fiesole prima del brand |
+| Dicembre | **P3×L4** — Giosuè Calamai, la prima generazione | Informale — bilancio dell'anno coi contatti media | Informale | **P2×L4** — come si lavorava prima della microfusione |
+
+### Le 12 caselle non usate nel primo anno
+
+Restano libere per il secondo anno o per riempire buchi imprevisti: P2×L2, P2×L5, P3×L2, P3×L5, P4×L1, P4×L2, P5×L1, P5×L2, P6×L1, P7×L1, P7×L2, P1×L1.
+
+### Come si aggiorna questo calendario
+
+Non è un piano rigido: quando la Matrice segnala una casella diversa come più utile (es. una domanda dal quaderno spinge verso un'obiezione non prevista qui), si sostituisce liberamente. La regola fissa è solo una: mai due contenuti tracciati sulla stessa casella entro 365 giorni.
