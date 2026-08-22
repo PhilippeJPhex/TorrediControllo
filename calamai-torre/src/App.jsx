@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import Rotta, { kvStorage } from "./Rotta.jsx";
 
 /* ============================================================
@@ -128,6 +128,8 @@ export default function App() {
   const [authError, setAuthError] = useState("");
 
   const [data, setData] = useState(EMPTY_DATA);
+  const dataRef = useRef(data);
+  useEffect(() => { dataRef.current = data; }, [data]);
   const [tab, setTab] = useState("radar");
 
   const [planLoading, setPlanLoading] = useState(false);
@@ -153,6 +155,8 @@ export default function App() {
   const [interactionFor, setInteractionFor] = useState(null);
   const [interactionText, setInteractionText] = useState("");
   const [pitchLoading, setPitchLoading] = useState(null);
+  const [confirmDeleteContact, setConfirmDeleteContact] = useState(null);
+  const [pendingDeleteContact, setPendingDeleteContact] = useState(null);
 
   // Report
   const [reportLoading, setReportLoading] = useState(false);
@@ -387,7 +391,24 @@ export default function App() {
     setContactForm({ name: "", outlet: "", email: "", beat: "" });
     setShowContactForm(false);
   };
-  const removeContact = (id) => persist({ ...data, contacts: data.contacts.filter((c) => c.id !== id) });
+  const requestDeleteContact = (c) => setConfirmDeleteContact(c);
+  const cancelDeleteContact = () => setConfirmDeleteContact(null);
+
+  const confirmDeleteContactNow = () => {
+    const c = confirmDeleteContact;
+    if (!c) return;
+    const timerId = setTimeout(() => {
+      persist({ ...dataRef.current, contacts: dataRef.current.contacts.filter((x) => x.id !== c.id) });
+      setPendingDeleteContact(null);
+    }, 8000);
+    setPendingDeleteContact({ contact: c, timerId });
+    setConfirmDeleteContact(null);
+  };
+
+  const undoDeleteContact = () => {
+    if (pendingDeleteContact) clearTimeout(pendingDeleteContact.timerId);
+    setPendingDeleteContact(null);
+  };
 
   const addInteraction = (contactId) => {
     if (!interactionText.trim()) return;
@@ -537,6 +558,44 @@ export default function App() {
       )}
     </div>
   );
+
+  const ConfirmDialog = ({ titolo, messaggio, dettaglio, onConferma, onAnnulla, labelConferma = "Elimina" }) => {
+    const boxRef = useRef(null);
+    const cancelRef = useRef(null);
+
+    useEffect(() => {
+      cancelRef.current?.focus();
+      const onKeyDown = (e) => {
+        if (e.key === "Escape") { onAnnulla(); return; }
+        if (e.key === "Tab" && boxRef.current) {
+          const focusable = boxRef.current.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+          if (!focusable.length) return;
+          const first = focusable[0], last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      };
+      document.addEventListener("keydown", onKeyDown);
+      return () => document.removeEventListener("keydown", onKeyDown);
+    }, [onAnnulla]);
+
+    return (
+      <div
+        style={{ position: "fixed", inset: 0, background: "rgba(26,28,32,0.5)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1000, padding: 16 }}
+        onMouseDown={(e) => { if (e.target === e.currentTarget) onAnnulla(); }}
+      >
+        <div ref={boxRef} role="alertdialog" aria-modal="true" aria-labelledby="confirm-dialog-title" style={{ ...S.card, padding: 22, width: 360, maxWidth: "100%" }}>
+          <div id="confirm-dialog-title" style={{ ...S.serif, fontSize: 18, marginBottom: 8 }}>{titolo}</div>
+          <div style={{ fontSize: 13, color: T.inkSoft, lineHeight: 1.5 }}>{messaggio}</div>
+          {dettaglio && <div style={{ fontSize: 12, color: T.amber, marginTop: 8 }}>{dettaglio}</div>}
+          <div style={{ display: "flex", gap: 8, marginTop: 18, justifyContent: "flex-end" }}>
+            <button ref={cancelRef} style={{ ...S.btn, ...S.btnGhost }} onClick={onAnnulla}>Annulla</button>
+            <button style={{ ...S.btn, ...S.btnRed }} onClick={onConferma}>{labelConferma}</button>
+          </div>
+        </div>
+      </div>
+    );
+  };
 
   const TABS = [
     ["radar", "Radar"], ["piano", "Piano di volo"], ["rotta", "Rotta"], ["ispo", "Ispo"],
@@ -934,8 +993,8 @@ export default function App() {
             )}
 
             <div style={{ marginTop: 16, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 12 }}>
-              {data.contacts.length === 0 && <p style={{ fontSize: 13, color: T.grey }}>Nessun contatto ancora. Inizia dai giornalisti che hanno già coperto microbrand simili.</p>}
-              {data.contacts.map((c) => {
+              {data.contacts.filter((c) => c.id !== pendingDeleteContact?.contact.id).length === 0 && <p style={{ fontSize: 13, color: T.grey }}>Nessun contatto ancora. Inizia dai giornalisti che hanno già coperto microbrand simili.</p>}
+              {data.contacts.filter((c) => c.id !== pendingDeleteContact?.contact.id).map((c) => {
                 const h = contactHeat(c);
                 const st = heatStatus(h);
                 return (
@@ -948,7 +1007,7 @@ export default function App() {
                       </div>
                       <div style={{ textAlign: "right" }}>
                         <span style={{ ...S.mono, fontSize: 9, color: st.color, fontWeight: 700 }}>{c.interactions.length ? st.label : "MAI CONTATTATO"}</span>
-                        <div><button onClick={() => removeContact(c.id)} style={{ background: "none", border: "none", cursor: "pointer", color: T.grey, fontSize: 13, padding: 0, marginTop: 4 }}>×</button></div>
+                        <div><button onClick={() => requestDeleteContact(c)} title="Elimina contatto" style={{ background: "none", border: "none", cursor: "pointer", color: T.grey, fontSize: 13, padding: 0, marginTop: 4 }}>×</button></div>
                       </div>
                     </div>
 
@@ -1050,6 +1109,29 @@ export default function App() {
           </div>
         )}
       </main>
+
+      {confirmDeleteContact && (
+        <ConfirmDialog
+          titolo="Eliminare questo contatto?"
+          messaggio={`«${confirmDeleteContact.name}»${confirmDeleteContact.outlet ? ` — ${confirmDeleteContact.outlet}` : ""}`}
+          dettaglio={(() => {
+            const n = confirmDeleteContact.interactions.length;
+            const parti = [];
+            if (n > 0) parti.push(`${n} nota${n === 1 ? "" : "e"} collegat${n === 1 ? "a" : "e"}`);
+            if (confirmDeleteContact.pitch) parti.push("un pitch generato");
+            return parti.length ? `Questo contatto ha ${parti.join(" e ")}.` : null;
+          })()}
+          onConferma={confirmDeleteContactNow}
+          onAnnulla={cancelDeleteContact}
+        />
+      )}
+
+      {pendingDeleteContact && (
+        <div style={{ position: "fixed", bottom: 20, left: "50%", transform: "translateX(-50%)", background: T.ink, color: T.cream, padding: "12px 16px", borderRadius: 4, display: "flex", gap: 14, alignItems: "center", zIndex: 999, boxShadow: "0 4px 16px rgba(0,0,0,0.25)" }}>
+          <span style={{ fontSize: 13 }}>Contatto «{pendingDeleteContact.contact.name}» eliminato.</span>
+          <button onClick={undoDeleteContact} style={{ background: "none", border: `1px solid ${T.cream}`, color: T.cream, borderRadius: 3, padding: "5px 10px", cursor: "pointer", fontSize: 12 }}>Annulla</button>
+        </div>
+      )}
 
       <footer style={{ borderTop: `1px solid ${T.line}`, padding: "14px 24px", ...S.mono, fontSize: 9, color: T.grey, display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 6 }}>
         <span>Dal cielo al polso</span>
