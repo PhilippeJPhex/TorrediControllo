@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import Rotta, { kvStorage } from "./Rotta.jsx";
+import Ispo from "./Ispo.jsx";
+import { uid, fmtDT, getKey, api, callClaude, extractJSON, BRAND_CONTEXT } from "./lib.js";
 
 /* ============================================================
    TORRE DI CONTROLLO — Orologi Calamai — v3
@@ -46,11 +48,7 @@ const CHANNEL_DEFS = [
 ];
 const channelLabel = (id) => CHANNEL_DEFS.find((c) => c.id === id)?.label || id || "Non specificato";
 
-const BRAND_CONTEXT = `Orologi Calamai è un microbrand artigianale di orologi con sede a Fiesole (Toscana). Casse ricavate da acciaio di turbine aeronautiche militari (F-104 Starfighter, Panavia Tornado). Tre generazioni di tradizione familiare. Tagline: "Dal cielo al polso". Modelli: G50 Freccia (varianti blu, stone, marrone), MKIV (bianco, nero). Vendita diretta con "conto visione" gratuito. Fondatore e voce del brand: Francesco Calamai. Fase attuale: lancio comunicazione, notorietà molto bassa, budget contenuto.`;
-
-const uid = () => Math.random().toString(36).slice(2, 10);
 const daysAgo = (iso) => (Date.now() - new Date(iso).getTime()) / 86400000;
-const fmtDT = (iso) => new Date(iso).toLocaleString("it-IT", { dateStyle: "short", timeStyle: "short" });
 
 function heat(a, halfLife) { return (a.importance || 3) * Math.pow(0.5, daysAgo(a.date) / halfLife); }
 function categoryHeat(acts, hl) { return acts.reduce((s, a) => s + heat(a, hl), 0); }
@@ -58,63 +56,6 @@ function heatStatus(h) {
   if (h >= 3) return { label: "CALDO", color: T.green };
   if (h >= 1.2) return { label: "TIEPIDO", color: T.amber };
   return { label: "FREDDO", color: T.red };
-}
-
-/* ---------- API client ---------- */
-const getKey = () => localStorage.getItem("dash-key") || "";
-
-async function api(path, opts = {}) {
-  const r = await fetch(path, {
-    ...opts,
-    headers: { "Content-Type": "application/json", "x-dashboard-key": getKey(), ...(opts.headers || {}) },
-  });
-  const j = await r.json().catch(() => ({}));
-  if (r.status === 401) throw new Error("AUTH");
-  if (!r.ok || j.error) throw new Error(j.error || `HTTP ${r.status}`);
-  return j;
-}
-
-async function callClaude(prompt, useSearch = false, maxTokens = 1500) {
-  const j = await api("/api/claude", { method: "POST", body: JSON.stringify({ prompt, useSearch, maxTokens }) });
-  return j.text;
-}
-
-function extractJSON(txt) {
-  const clean = txt.replace(/```json|```/g, "");
-  const s = clean.indexOf("{");
-  if (s === -1) throw new Error("Risposta senza JSON");
-  let body = clean.slice(s, clean.lastIndexOf("}") + 1 || undefined);
-
-  const tryParse = (str) => { try { return JSON.parse(str); } catch { return null; } };
-
-  let parsed = tryParse(body);
-  if (parsed) return parsed;
-
-  /* Riparazione per risposte troncate: taglia all'ultimo oggetto completo
-     e chiude le parentesi rimaste aperte (ignorando quelle dentro le stringhe). */
-  const closersFor = (str) => {
-    const stack = [];
-    let inStr = false, esc = false;
-    for (const ch of str) {
-      if (esc) { esc = false; continue; }
-      if (ch === "\\") { esc = true; continue; }
-      if (ch === '"') { inStr = !inStr; continue; }
-      if (inStr) continue;
-      if (ch === "{" || ch === "[") stack.push(ch);
-      else if (ch === "}" || ch === "]") stack.pop();
-    }
-    return stack.reverse().map((c) => (c === "{" ? "}" : "]")).join("");
-  };
-
-  let cut = body.length;
-  for (let attempt = 0; attempt < 30; attempt++) {
-    cut = body.lastIndexOf("}", cut - 1);
-    if (cut <= 0) break;
-    const candidate = body.slice(0, cut + 1);
-    parsed = tryParse(candidate + closersFor(candidate));
-    if (parsed) return parsed;
-  }
-  throw new Error("JSON non riparabile");
 }
 
 const EMPTY_DATA = { activities: {}, kpis: [], competitors: DEFAULT_COMPETITORS, ispoScans: [], ideas: [], plans: [], mentions: [], contacts: [], reports: [] };
@@ -134,16 +75,10 @@ export default function App() {
 
   const [planLoading, setPlanLoading] = useState(false);
   const [planError, setPlanError] = useState("");
-  const [ispoLoading, setIspoLoading] = useState(false);
-  const [ispoError, setIspoError] = useState("");
   const [addFor, setAddFor] = useState(null);
   const [evaluating, setEvaluating] = useState(false);
   const [form, setForm] = useState({ title: "", notes: "", date: new Date().toISOString().slice(0, 10) });
   const [kpiForm, setKpiForm] = useState({ id: "ig_followers", value: "", date: new Date().toISOString().slice(0, 10) });
-  const [newCompetitor, setNewCompetitor] = useState("");
-  const [ideaBrief, setIdeaBrief] = useState("");
-  const [moreIdeasLoading, setMoreIdeasLoading] = useState(false);
-  const [moreIdeasError, setMoreIdeasError] = useState("");
 
   // Rassegna
   const [mentionForm, setMentionForm] = useState({ title: "", url: "", source: "", date: new Date().toISOString().slice(0, 10) });
@@ -200,15 +135,6 @@ export default function App() {
     catch (e) { console.error("save", e); }
   }, []);
 
-  /* ---------- competitor ---------- */
-  const addCompetitor = () => {
-    const name = newCompetitor.trim();
-    if (!name || data.competitors.some((c) => c.toLowerCase() === name.toLowerCase())) return;
-    persist({ ...data, competitors: [...data.competitors, name] });
-    setNewCompetitor("");
-  };
-  const removeCompetitor = (name) => persist({ ...data, competitors: data.competitors.filter((c) => c !== name) });
-
   /* ---------- attività ---------- */
   const addActivity = async () => {
     if (!form.title.trim() || !addFor) return;
@@ -257,105 +183,6 @@ export default function App() {
     } catch (e) { setPlanError(`Generazione non riuscita (${e.message}). Riprova.`); }
     setPlanLoading(false);
   };
-
-  /* ---------- Ispo: scansione (con storico) ---------- */
-  const activitiesDone = () =>
-    Object.entries(data.activities).flatMap(([cat, acts]) => acts.slice(0, 5).map((a) => `[${cat}] ${a.title}`)).join("\n") || "nessuna attività registrata";
-
-  const [ispoProgress, setIspoProgress] = useState("");
-  const [noteEditing, setNoteEditing] = useState(null); // { scanId, idx }
-  const [noteText, setNoteText] = useState("");
-
-  const saveObsNote = (scanId, idx) => {
-    persist({
-      ...data,
-      ispoScans: data.ispoScans.map((sc) =>
-        sc.id === scanId
-          ? { ...sc, observations: sc.observations.map((o, i) => (i === idx ? { ...o, userNote: noteText.trim() || null, userNoteAt: noteText.trim() ? new Date().toISOString() : null } : o)) }
-          : sc
-      ),
-    });
-    setNoteEditing(null);
-    setNoteText("");
-  };
-
-  const generateIspo = async () => {
-    setIspoError("");
-    if (!data.competitors.length) { setIspoError("Aggiungi almeno un competitor da analizzare."); return; }
-    setIspoLoading(true);
-    try {
-      const allObservations = [];
-      const researchSummaries = [];
-
-      /* FASE 1 — una ricerca web DEDICATA per ogni brand (5 ricerche ciascuno) */
-      for (let bi = 0; bi < data.competitors.length; bi++) {
-        const brand = data.competitors[bi];
-        setIspoProgress(`Analisi ${bi + 1}/${data.competitors.length}: ${brand}…`);
-        let research = "";
-        try {
-          const today = new Date().toISOString().slice(0, 10);
-          const oneYearAgo = new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10);
-          research = await callClaude(
-            `Sei un analista di competitive intelligence per il settore orologiero. Oggi è ${today}. Cerca sul web le attività di comunicazione e marketing del brand orologiero "${brand}" pubblicate ESCLUSIVAMENTE tra ${oneYearAgo} e ${today} (ultimi 12 mesi). Scarta e ignora qualsiasi attività antecedente a ${oneYearAgo}, anche se rilevante: se una fonte non riporta una data verificabile in questa finestra, non includerla. Fai più ricerche mirate e datate: collaborazioni e edizioni speciali, uscite stampa e recensioni, campagne social e community, eventi e fiere, lanci di prodotto — dando priorità alle notizie più recenti all'interno della finestra.\n\nPer OGNI singola attività trovata, riporta con la massima specificità possibile:\n- COSA esattamente (meccanica: che tipo di collab/campagna/lancio, quanti pezzi, che prezzo se noto)\n- CHI è coinvolto (nome del partner, della testata, del designer, dell'evento)\n- QUANDO (data o mese preciso dalle fonti, DEVE cadere entro gli ultimi 12 mesi) e durata/stato\n- DOVE (canali: IG, YouTube, stampa specifica; mercati geografici)\n- Segnali di risultato se presenti (sold out, tempi di esaurimento, copertura ottenuta, numeri citati)\n\nNON generalizzare in strategie ("puntano sulle collaborazioni") — voglio i fatti specifici, uno per uno, con nomi e date verificabili nella finestra richiesta. Se una informazione non c'è nelle fonti, dillo. Rispondi in italiano.`,
-            true, 3000
-          );
-        } catch (e) {
-          researchSummaries.push(`${brand}: ricerca fallita (${e.message})`);
-          continue;
-        }
-        researchSummaries.push(`=== ${brand} ===\n${research}`);
-
-        /* FASE 2 (per brand) — strutturazione con schema di intelligence completo */
-        try {
-          const txt = await callClaude(
-            `${BRAND_CONTEXT}\n\nRisultati di ricerca sulle attività recenti di "${brand}":\n${research}\n\nStruttura le attività specifiche trovate come schede di competitive intelligence. Una scheda per attività (non riassunti di strategia). MASSIMO 6 schede: se le attività trovate sono di più, scegli le 6 più significative. Sii telegrafico in ogni campo. Rispondi SOLO con JSON puro, senza backtick:\n{"observations":[{"who":"${brand}","what":"<titolo attività specifico, max 12 parole>","type":"<collaborazione|lancio prodotto|PR/stampa|evento|campagna social|altro>","partners":"<nomi coinvolti, o 'non indicato'>","when":"<data o periodo, o 'non determinabile'>","duration":"<'in corso'|'one-shot'|'edizione limitata N pezzi'|durata|'non determinabile'>","where":"<canali e mercati>","mechanics":"<come funziona, max 30 parole>","why":"<obiettivo che rivela, max 15 parole>","impact":"<segnali di risultato dalle fonti, o 'non misurabile'>","implications":"<cosa dice sulle intenzioni, max 20 parole>","takeaway":"<lezione per Calamai, max 20 parole>"}]}\nRegola ferrea: se un dato non emerge dalle fonti scrivi 'non determinabile' o 'non indicato' — MAI inventare nomi, date o numeri.`,
-            false, 3800
-          );
-          const j = extractJSON(txt);
-          allObservations.push(...(j.observations || []));
-        } catch (e) { /* brand senza risultati strutturabili: si prosegue */ }
-      }
-
-      if (!allObservations.length) throw new Error("nessuna attività strutturabile trovata");
-
-      /* FASE 3 — idee dal quadro completo */
-      setIspoProgress("Generazione idee…");
-      const prevIdeas = data.ideas.slice(0, 20).map((i) => `- ${i.title}`).join("\n") || "nessuna";
-      const obsSummary = allObservations.map((o) => `- [${o.who}] ${o.what} (${o.when}) → takeaway: ${o.takeaway}`).join("\n");
-      const prevNotes = data.ispoScans.flatMap((sc) => sc.observations.filter((o) => o.userNote).map((o) => `- [${o.who}] ${o.what}: ${o.userNote}`)).slice(0, 15).join("\n");
-      const ideasTxt = await callClaude(
-        `${BRAND_CONTEXT}\n\nAttività già svolte da Calamai:\n${activitiesDone()}\n\nIdee già proposte (NON riproporle):\n${prevIdeas}\n\nIntelligence raccolta sui competitor:\n${obsSummary}\n${prevNotes ? `\nNote manuali del PR manager su osservazioni precedenti (pesale molto — sono verifiche di prima mano):\n${prevNotes}\n` : ""}\nGenera 4-6 NUOVE idee di comunicazione per Calamai che sfruttino ciò che l'intelligence rivela (pattern che funzionano da tradurre nel territorio Calamai, spazi lasciati scoperti dai competitor), ciascuna con piano di attuazione in 3-5 passi concreti. Rispondi SOLO con JSON puro:\n{"ideas":[{"title":"<idea, max 10 parole>","detail":"<come applicarla a Calamai e da quale evidenza nasce, max 45 parole>","effort":"<basso|medio|alto>","plan":["<passo 1>","<passo 2>","<passo 3>"]}]}`,
-        false, 3000
-      );
-      const ji = extractJSON(ideasTxt);
-      const scan = { id: uid(), generatedAt: new Date().toISOString(), analyzed: [...data.competitors], observations: allObservations };
-      const newIdeas = (ji.ideas || []).map((i) => ({ id: uid(), createdAt: scan.generatedAt, source: "scan", brief: null, ...i }));
-      persist({ ...data, ispoScans: [scan, ...data.ispoScans].slice(0, 30), ideas: [...newIdeas, ...data.ideas] });
-    } catch (e) { setIspoError(`Ricerca non riuscita (${e.message}). Riprova tra qualche istante.`); }
-    setIspoProgress("");
-    setIspoLoading(false);
-  };
-
-  /* ---------- Ispo: idee da brief ---------- */
-  const generateMoreIdeas = async () => {
-    setMoreIdeasError(""); setMoreIdeasLoading(true);
-    try {
-      const existing = data.ideas.slice(0, 25).map((i) => `- ${i.title}`).join("\n") || "nessuna";
-      const marketNotes = (data.ispoScans[0]?.observations || []).map((o) => `- ${o.who}: ${o.what}${o.when ? ` (${o.when})` : ""}${o.takeaway ? ` → ${o.takeaway}` : ""}${o.userNote ? ` | nota del PR manager: ${o.userNote}` : ""}`).join("\n") || "nessuna scansione recente";
-      const txt = await callClaude(
-        `${BRAND_CONTEXT}\n\nAttività già svolte da Calamai:\n${activitiesDone()}\n\nIdee già proposte in precedenza (NON ripeterle):\n${existing}\n\nOsservazioni recenti sul mercato:\n${marketNotes}\n\nBrief del PR manager per questa generazione: "${ideaBrief.trim() || "idee libere, purché coerenti col brand"}"\n\nGenera 3-5 NUOVE idee di comunicazione per Calamai che rispondano al brief, ciascuna con un principio di piano di attuazione in 3-5 passi concreti. Rispondi SOLO con JSON puro, senza backtick né testo extra:\n{"ideas":[{"title":"<idea, max 10 parole>","detail":"<come applicarla a Calamai, max 40 parole>","effort":"<basso|medio|alto>","plan":["<passo 1>","<passo 2>","<passo 3>"]}]}`,
-        false, 2000
-      );
-      const j = extractJSON(txt);
-      const now = new Date().toISOString();
-      const newIdeas = (j.ideas || []).map((i) => ({ id: uid(), createdAt: now, source: "brief", brief: ideaBrief.trim() || null, ...i }));
-      persist({ ...data, ideas: [...newIdeas, ...data.ideas] });
-      setIdeaBrief("");
-    } catch (e) { setMoreIdeasError(`Generazione non riuscita (${e.message}). Riprova.`); }
-    setMoreIdeasLoading(false);
-  };
-
-  const removeIdea = (id) => persist({ ...data, ideas: data.ideas.filter((i) => i.id !== id) });
 
   /* ---------- Rassegna: menzioni ---------- */
   const addMention = () => {
@@ -491,6 +318,7 @@ export default function App() {
   }, [data.kpis]);
 
   const rottaStorage = useMemo(() => kvStorage("/api/rotta", getKey), []);
+  const ispoStorage = useMemo(() => kvStorage("/api/ispo", getKey), []);
 
   /* ---------- styles ---------- */
   const S = {
@@ -534,30 +362,6 @@ export default function App() {
       </svg>
     );
   };
-
-  const IdeaCard = ({ idea }) => (
-    <div style={{ ...S.card, padding: "12px 16px", marginBottom: 8, borderLeft: `3px solid ${T.ink}` }}>
-      <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
-        <span style={{ fontWeight: 600, fontSize: 14 }}>{idea.title}</span>
-        <span style={{ display: "flex", gap: 10, alignItems: "center" }}>
-          <span style={{ ...S.mono, fontSize: 9, color: idea.effort === "basso" ? T.green : idea.effort === "alto" ? T.red : T.amber }}>sforzo {idea.effort}</span>
-          <button onClick={() => removeIdea(idea.id)} title="Elimina idea" style={{ background: "none", border: "none", cursor: "pointer", color: T.grey, fontSize: 13, padding: 0 }}>×</button>
-        </span>
-      </div>
-      <div style={{ fontSize: 13, color: T.inkSoft, marginTop: 4 }}>{idea.detail}</div>
-      <div style={{ fontSize: 10, color: T.grey, marginTop: 4 }}>
-        {idea.createdAt ? fmtDT(idea.createdAt) : ""} · {idea.source === "brief" ? `da brief${idea.brief ? `: “${idea.brief}”` : ""}` : "da scansione competitor"}
-      </div>
-      {Array.isArray(idea.plan) && idea.plan.length > 0 && (
-        <details style={{ marginTop: 8 }}>
-          <summary style={{ ...S.mono, fontSize: 10, color: T.red, cursor: "pointer" }}>Piano di attuazione</summary>
-          <ol style={{ margin: "8px 0 0", paddingLeft: 20, fontSize: 12, color: T.inkSoft }}>
-            {idea.plan.map((step, si) => <li key={si} style={{ marginBottom: 4 }}>{step}</li>)}
-          </ol>
-        </details>
-      )}
-    </div>
-  );
 
   const ConfirmDialog = ({ titolo, messaggio, dettaglio, onConferma, onAnnulla, labelConferma = "Elimina" }) => {
     const boxRef = useRef(null);
@@ -762,159 +566,7 @@ export default function App() {
         {tab === "rotta" && <Rotta storage={rottaStorage} T={T} />}
 
         {/* ============ ISPO ============ */}
-        {tab === "ispo" && (
-          <div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
-              <div>
-                <h2 style={S.h2}>Ispo</h2>
-                <p style={S.sub}>Ricerca web live sui competitor che scegli tu. Ogni scansione resta in archivio; le idee si accumulano.</p>
-              </div>
-              <button style={{ ...S.btn, ...S.btnRed }} onClick={generateIspo} disabled={ispoLoading}>{ispoLoading ? (ispoProgress || "Ricerca web in corso…") : "Scansiona competitor"}</button>
-            </div>
-
-            <div style={{ ...S.card, padding: 14, marginTop: 14 }}>
-              <div style={{ ...S.mono, fontSize: 10, fontWeight: 700, marginBottom: 8 }}>Competitor da analizzare</div>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
-                {data.competitors.map((c) => (
-                  <span key={c} style={S.chip}>
-                    {c}
-                    <button onClick={() => removeCompetitor(c)} title="Rimuovi" style={{ background: "none", border: "none", cursor: "pointer", color: T.red, fontSize: 14, padding: 0, lineHeight: 1 }}>×</button>
-                  </span>
-                ))}
-                {data.competitors.length === 0 && <span style={{ fontSize: 12, color: T.grey, fontStyle: "italic" }}>Nessun competitor in lista.</span>}
-              </div>
-              <div style={{ display: "flex", gap: 6, maxWidth: 420 }}>
-                <input style={S.input} placeholder="Aggiungi brand (es. Serica, Ollech & Wajs…)" value={newCompetitor} onChange={(e) => setNewCompetitor(e.target.value)} onKeyDown={(e) => e.key === "Enter" && addCompetitor()} />
-                <button style={S.btn} onClick={addCompetitor}>+</button>
-              </div>
-              <div style={{ fontSize: 10, color: T.grey, marginTop: 8 }}>Consiglio: 3-6 brand per scansione. La ricerca web fa fino a 5 ricerche per giro — con liste lunghe l'analisi diventa più superficiale.</div>
-            </div>
-
-            {ispoError && <p style={{ color: T.red, fontSize: 13 }}>{ispoError}</p>}
-
-            {data.ispoScans[0] && (
-              <div style={{ marginTop: 16 }}>
-                <div style={{ ...S.mono, fontSize: 10, color: T.grey, marginBottom: 8 }}>
-                  Ultima scansione: {fmtDT(data.ispoScans[0].generatedAt)} <span style={{ color: T.green }}>· ricerca web live</span> · brand: {data.ispoScans[0].analyzed.join(", ")}
-                </div>
-                <div style={{ ...S.mono, fontSize: 11, fontWeight: 700, marginBottom: 8 }}>Osservato sul mercato</div>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))", gap: 10 }}>
-                  {data.ispoScans[0].observations.map((o, i) => (
-                    <div key={i} style={{ ...S.card, padding: 14 }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
-                        <span style={{ ...S.mono, fontSize: 10, color: T.red }}>{o.who}</span>
-                        {o.type && <span style={{ ...S.mono, fontSize: 8, color: T.grey, border: `1px solid ${T.line}`, borderRadius: 10, padding: "2px 8px" }}>{o.type}</span>}
-                      </div>
-                      <div style={{ fontSize: 13, fontWeight: 600, marginTop: 4 }}>{o.what}</div>
-                      {(o.mechanics || o.detail) && <div style={{ fontSize: 12, color: T.inkSoft, marginTop: 4 }}>{o.mechanics || o.detail}</div>}
-                      <div style={{ display: "grid", gap: 3, marginTop: 8, fontSize: 11 }}>
-                        {o.partners && o.partners !== "non indicato" && <div><b style={{ ...S.mono, fontSize: 8, color: T.grey }}>CHI</b> {o.partners}</div>}
-                        <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-                          {o.when && <span><b style={{ ...S.mono, fontSize: 8, color: T.grey }}>QUANDO</b> {o.when}</span>}
-                          {o.duration && <span><b style={{ ...S.mono, fontSize: 8, color: T.grey }}>DURATA</b> {o.duration}</span>}
-                        </div>
-                        {o.where && <div><b style={{ ...S.mono, fontSize: 8, color: T.grey }}>DOVE</b> {o.where}</div>}
-                        {o.why && <div><b style={{ ...S.mono, fontSize: 8, color: T.grey }}>PERCHÉ</b> {o.why}</div>}
-                        {o.impact && <div><b style={{ ...S.mono, fontSize: 8, color: T.grey }}>IMPATTO</b> {o.impact}</div>}
-                        {o.implications && <div><b style={{ ...S.mono, fontSize: 8, color: T.grey }}>IMPLICAZIONI</b> {o.implications}</div>}
-                      </div>
-                      {o.takeaway && (
-                        <div style={{ background: T.paper, borderRadius: 3, padding: "8px 10px", marginTop: 8, fontSize: 12 }}>
-                          <span style={{ ...S.mono, fontSize: 8, color: T.red }}>PER CALAMAI</span> {o.takeaway}
-                        </div>
-                      )}
-                      {noteEditing && noteEditing.scanId === data.ispoScans[0].id && noteEditing.idx === i ? (
-                        <div style={{ marginTop: 8 }}>
-                          <textarea
-                            style={{ ...S.input, minHeight: 60, resize: "vertical", fontFamily: "inherit" }}
-                            placeholder="Le tue note: dettagli raccolti, fonti, valutazioni…"
-                            value={noteText}
-                            onChange={(e) => setNoteText(e.target.value)}
-                            autoFocus
-                          />
-                          <div style={{ display: "flex", gap: 6, marginTop: 6 }}>
-                            <button style={{ ...S.btn, ...S.btnRed, padding: "6px 12px" }} onClick={() => saveObsNote(data.ispoScans[0].id, i)}>Salva</button>
-                            <button style={{ ...S.btn, ...S.btnGhost, padding: "6px 12px" }} onClick={() => { setNoteEditing(null); setNoteText(""); }}>Annulla</button>
-                          </div>
-                        </div>
-                      ) : (
-                        <>
-                          {o.userNote && (
-                            <div style={{ borderLeft: `3px solid ${T.amber}`, background: "#fdfaf2", borderRadius: 3, padding: "8px 10px", marginTop: 8, fontSize: 12, whiteSpace: "pre-wrap" }}>
-                              <span style={{ ...S.mono, fontSize: 8, color: T.amber }}>NOTA MIA{o.userNoteAt ? ` · ${fmtDT(o.userNoteAt)}` : ""}</span>
-                              <div style={{ marginTop: 2 }}>{o.userNote}</div>
-                            </div>
-                          )}
-                          <button
-                            style={{ ...S.btn, ...S.btnGhost, padding: "5px 10px", fontSize: 9, marginTop: 8 }}
-                            onClick={() => { setNoteEditing({ scanId: data.ispoScans[0].id, idx: i }); setNoteText(o.userNote || ""); }}
-                          >
-                            {o.userNote ? "Modifica nota" : "+ Aggiungi nota"}
-                          </button>
-                        </>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {data.ispoScans.length > 1 && (
-              <details style={{ marginTop: 14 }}>
-                <summary style={{ ...S.mono, fontSize: 11, color: T.red, cursor: "pointer" }}>Archivio scansioni ({data.ispoScans.length - 1})</summary>
-                {data.ispoScans.slice(1).map((sc) => (
-                  <div key={sc.id} style={{ ...S.card, padding: 14, marginTop: 10 }}>
-                    <div style={{ ...S.mono, fontSize: 10, color: T.grey, marginBottom: 6 }}>{fmtDT(sc.generatedAt)} · {sc.analyzed.join(", ")}</div>
-                    {sc.observations.map((o, i) => (
-                      <div key={i} style={{ fontSize: 12, padding: "6px 0", borderTop: i ? `1px solid ${T.line}` : "none" }}>
-                        <span style={{ ...S.mono, fontSize: 8, color: T.red }}>{o.who}</span> — <b>{o.what}</b>
-                        {(o.mechanics || o.detail) ? ` · ${o.mechanics || o.detail}` : ""}{o.when ? ` · ${o.when}` : ""}{o.duration ? ` · ${o.duration}` : ""}
-                        {o.userNote && (
-                          <div style={{ borderLeft: `2px solid ${T.amber}`, paddingLeft: 8, marginTop: 4, color: T.inkSoft, whiteSpace: "pre-wrap" }}>
-                            <span style={{ ...S.mono, fontSize: 8, color: T.amber }}>NOTA MIA</span> {o.userNote}
-                          </div>
-                        )}
-                        {noteEditing && noteEditing.scanId === sc.id && noteEditing.idx === i ? (
-                          <div style={{ marginTop: 6 }}>
-                            <textarea style={{ ...S.input, minHeight: 50, resize: "vertical", fontFamily: "inherit" }} value={noteText} onChange={(e) => setNoteText(e.target.value)} autoFocus />
-                            <div style={{ display: "flex", gap: 6, marginTop: 4 }}>
-                              <button style={{ ...S.btn, ...S.btnRed, padding: "5px 10px", fontSize: 9 }} onClick={() => saveObsNote(sc.id, i)}>Salva</button>
-                              <button style={{ ...S.btn, ...S.btnGhost, padding: "5px 10px", fontSize: 9 }} onClick={() => { setNoteEditing(null); setNoteText(""); }}>Annulla</button>
-                            </div>
-                          </div>
-                        ) : (
-                          <button style={{ background: "none", border: "none", cursor: "pointer", color: T.grey, fontSize: 10, padding: 0, marginTop: 3, textDecoration: "underline" }} onClick={() => { setNoteEditing({ scanId: sc.id, idx: i }); setNoteText(o.userNote || ""); }}>
-                            {o.userNote ? "modifica nota" : "+ nota"}
-                          </button>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                ))}
-              </details>
-            )}
-
-            {data.ideas.length > 0 && (
-              <div style={{ marginTop: 20 }}>
-                <div style={{ ...S.mono, fontSize: 11, fontWeight: 700, marginBottom: 8 }}>Idee per Calamai ({data.ideas.length})</div>
-                {data.ideas.map((idea) => <IdeaCard key={idea.id} idea={idea} />)}
-              </div>
-            )}
-
-            <div style={{ ...S.card, padding: 14, marginTop: 20 }}>
-              <div style={{ ...S.mono, fontSize: 10, fontWeight: 700, marginBottom: 8 }}>Genera nuove idee</div>
-              <textarea
-                style={{ ...S.input, minHeight: 70, resize: "vertical", fontFamily: "inherit" }}
-                placeholder="Brief per l'LLM (es. 'idee low budget per il periodo natalizio', 'qualcosa che coinvolga la community dei piloti'). Vuoto = idee libere."
-                value={ideaBrief}
-                onChange={(e) => setIdeaBrief(e.target.value)}
-              />
-              {moreIdeasError && <div style={{ color: T.red, fontSize: 12, marginTop: 6 }}>{moreIdeasError}</div>}
-              <button style={{ ...S.btn, ...S.btnRed, marginTop: 8 }} onClick={generateMoreIdeas} disabled={moreIdeasLoading}>{moreIdeasLoading ? "Generazione…" : "Genera altre idee"}</button>
-              <div style={{ fontSize: 10, color: T.grey, marginTop: 6 }}>Le nuove idee si aggiungono all'elenco, senza ripetere le esistenti. Tengono conto delle attività svolte e dell'ultima scansione.</div>
-            </div>
-          </div>
-        )}
+        {tab === "ispo" && <Ispo T={T} S={S} data={data} persist={persist} storage={ispoStorage} />}
 
         {/* ============ RASSEGNA ============ */}
         {tab === "rassegna" && (
