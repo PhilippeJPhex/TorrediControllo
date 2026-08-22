@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
+import Rotta, { kvStorage } from "./Rotta.jsx";
 
 /* ============================================================
    TORRE DI CONTROLLO — Orologi Calamai — v3
@@ -7,7 +8,7 @@ import React, { useState, useEffect, useCallback, useMemo } from "react";
    Report mensile generato dall'LLM.
    ============================================================ */
 
-const T = {
+export const T = {
   cream: "#f4f1ea", paper: "#ece8de", ink: "#1a1c20", inkSoft: "#3a3d44",
   line: "#d8d2c4", red: "#C93741", green: "#3f7d4e", amber: "#b8862d", grey: "#8a8578",
 };
@@ -468,6 +469,8 @@ export default function App() {
     return m;
   }, [data.kpis]);
 
+  const rottaStorage = useMemo(() => kvStorage("/api/rotta", getKey), []);
+
   /* ---------- styles ---------- */
   const S = {
     app: { minHeight: "100vh", background: T.cream, color: T.ink, fontFamily: "'Inter', system-ui, sans-serif" },
@@ -536,7 +539,7 @@ export default function App() {
   );
 
   const TABS = [
-    ["radar", "Radar"], ["piano", "Piano di volo"], ["ispo", "Ispo"],
+    ["radar", "Radar"], ["piano", "Piano di volo"], ["rotta", "Rotta"], ["ispo", "Ispo"],
     ["rassegna", "Rassegna"], ["contatti", "Contatti"], ["report", "Report"], ["kpi", "Strumenti"],
   ];
 
@@ -695,6 +698,9 @@ export default function App() {
             {!data.plans.length && !planLoading && <p style={{ fontSize: 13, color: T.grey, marginTop: 20 }}>Registra qualche attività nel Radar, poi genera la prima proiezione.</p>}
           </div>
         )}
+
+        {/* ============ ROTTA ============ */}
+        {tab === "rotta" && <Rotta storage={rottaStorage} T={T} />}
 
         {/* ============ ISPO ============ */}
         {tab === "ispo" && (
