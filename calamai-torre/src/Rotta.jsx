@@ -91,10 +91,10 @@ const LIVELLI = [
 ];
 
 const SLOT = [
-  { id: 'perche',    nome: 'PERCHÉ del mese', sett: 1, desc: 'L’ancora. Reel + articolo diario.' },
-  { id: 'rapporti',  nome: 'Rapporti di Volo', sett: 2, desc: 'Voce terza.' },
-  { id: 'fonderia',  nome: 'Fonderia',         sett: 3, desc: 'Cronaca dalla produzione.' },
-  { id: 'hangar',    nome: 'Hangar',           sett: 4, desc: 'Archivio o digressione.' },
+  { id: 'perche',    nome: 'PERCHÉ del mese', sett: 1, desc: 'Il topic principale del mese: un fatto e il suo perché. Articolo diario + reel, poi tagliato nella cascata.' },
+  { id: 'rapporti',  nome: 'Rapporti di Volo', sett: 2, desc: 'Voce terza: cliente, artigiano, pilota, recensore. Qualcun altro parla di Calamai al posto vostro.' },
+  { id: 'fonderia',  nome: 'Fonderia',         sett: 3, desc: 'Cronaca dal presente: cosa sta succedendo ora in officina o in fonderia, questo mese.' },
+  { id: 'hangar',    nome: 'Hangar',           sett: 4, desc: 'Archivio (com’era prima) o digressione (il mondo intorno). Il contenuto più libero del mese.' },
 ];
 
 const CASCATA = [
@@ -136,7 +136,7 @@ export function eseguiTest(t) {
       aiuto: 'Il valore deve essere una scelta reale. Se il contrario è assurdo, è generico: restringilo.',
     },
     {
-      id: 3, nome: 'Specchio',
+      id: 3, nome: 'Target',
       ok: (t.specchio || '').trim().length > 10 && !has(t.specchio, DEMOGRAFICI),
       aiuto: 'Descrivi una postura verso il mondo, non un dato demografico.',
     },
@@ -670,7 +670,7 @@ function SchedaTopic({ t, aperto, onToggle, aggiorna, elimina, pubblica, asset }
 
           {campo('fatto', 'Fatto', 'Frase dichiarativa, senza aggettivi, con almeno un elemento misurabile.', true)}
           {campo('valore', 'Valore', 'Che visione del mondo implica. Deve essere una scelta, non una virtù generica.', true)}
-          {campo('specchio', 'Specchio', 'Chi è la persona per cui questo conta. Una postura, mai un dato demografico.', true)}
+          {campo('specchio', 'Target', 'Chi è la persona per cui questo conta. Una postura, mai un dato demografico.', true)}
           {campo('obiezione', 'Obiezione', 'Nella sua forma più cattiva.', true)}
           {campo('risposta', 'Risposta', 'Con un fatto. Se la risposta è «ci mettiamo passione», il topic torna indietro.', true)}
 
