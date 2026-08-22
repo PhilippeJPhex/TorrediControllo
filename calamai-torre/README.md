@@ -1,6 +1,6 @@
 # Torre di Controllo — Orologi Calamai
 
-Dashboard privata per la gestione della comunicazione: attività per stakeholder con scoring LLM e decadimento temporale, proiezioni "Piano di volo", monitoraggio competitor con web search reale (sezione Ispo), KPI automatici da N8N.
+Dashboard privata per la gestione della comunicazione: attività per stakeholder con scoring LLM e decadimento temporale, proiezioni "Piano di volo", schede competitor con web search reale e mappa rivenditori geocodificata (sezione Ispo), KPI automatici da N8N.
 
 ## Deploy in 5 passi
 
@@ -13,6 +13,7 @@ Dashboard privata per la gestione della comunicazione: attività per stakeholder
    | `ANTHROPIC_API_KEY` | chiave da console.anthropic.com |
    | `DASHBOARD_PASSWORD` | password di accesso alla dashboard |
    | `INGEST_KEY` | stringa casuale lunga per il webhook N8N (`openssl rand -hex 24`) |
+   | `NOMINATIM_USER_AGENT` | identificativo per la geocodifica rivenditori (sezione Ispo), es. `TorreDiControllo-Calamai/1.0 (mail@dominio.it)`. Nominatim (OpenStreetMap) richiede un contatto reale nello User-Agent: senza questa variabile la geocodifica funziona ma con un valore segnaposto, a rischio di blocco se il traffico cresce |
 
 4. **Redeploy** (Deployments → ⋯ → Redeploy) per applicare le variabili.
 5. Apri l'URL del progetto → login con la password.
