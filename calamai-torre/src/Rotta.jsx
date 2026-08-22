@@ -93,7 +93,7 @@ const LIVELLI = [
 const SLOT = [
   { id: 'perche',    nome: 'PERCHÉ del mese', sett: 1, desc: 'Il topic principale del mese: un fatto e il suo perché. Articolo diario + reel, poi tagliato nella cascata.' },
   { id: 'rapporti',  nome: 'Rapporti di Volo', sett: 2, desc: 'Voce terza: cliente, artigiano, pilota, recensore. Qualcun altro parla di Calamai al posto vostro.' },
-  { id: 'fonderia',  nome: 'Fonderia',         sett: 3, desc: 'Cronaca dal presente: cosa sta succedendo ora in officina o in fonderia, questo mese.' },
+  { id: 'fonderia',  nome: 'Officina',         sett: 3, desc: 'Cronaca dal presente: lavorazione, finitura, scarti. La colata vera e propria è rara (2-3 lanci l’anno): quando capita è il contenuto forte del mese; le altre settimane si racconta il lavoro ordinario di bottega.' },
   { id: 'hangar',    nome: 'Hangar',           sett: 4, desc: 'Archivio (com’era prima) o digressione (il mondo intorno). Il contenuto più libero del mese.' },
 ];
 
