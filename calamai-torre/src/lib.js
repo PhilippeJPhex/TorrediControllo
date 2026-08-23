@@ -13,7 +13,12 @@ export async function api(path, opts = {}) {
   });
   const j = await r.json().catch(() => ({}));
   if (r.status === 401) throw new Error("AUTH");
-  if (!r.ok || j.error) throw new Error(j.error || `HTTP ${r.status}`);
+  if (!r.ok || j.error) {
+    const err = new Error(j.error || `HTTP ${r.status}`);
+    err.status = r.status;
+    err.errorType = j.errorType;
+    throw err;
+  }
   return j;
 }
 
