@@ -10,7 +10,9 @@ Dashboard privata per la gestione della comunicazione: attività per stakeholder
 
    | Nome | Valore |
    |---|---|
-   | `ANTHROPIC_API_KEY` | chiave da console.anthropic.com |
+   | `ANTHROPIC_API_KEY` | chiave da console.anthropic.com — riserva a pagamento, usata solo se Gemini non risponde |
+   | `GEMINI_API_KEY` | chiave gratuita da aistudio.google.com — motore prioritario. Se assente, si salta dritti su Anthropic |
+   | `GEMINI_MODEL` | opzionale, default `gemini-2.5-flash` (quello confermato sul tier gratuito) |
    | `DASHBOARD_PASSWORD` | password di accesso alla dashboard |
    | `INGEST_KEY` | stringa casuale lunga per il webhook N8N (`openssl rand -hex 24`) |
    | `NOMINATIM_USER_AGENT` | identificativo per la geocodifica rivenditori (sezione Ispo), es. `TorreDiControllo-Calamai/1.0 (mail@dominio.it)`. Nominatim (OpenStreetMap) richiede un contatto reale nello User-Agent: senza questa variabile la geocodifica funziona ma con un valore segnaposto, a rischio di blocco se il traffico cresce |
