@@ -135,6 +135,17 @@ export default function App() {
     catch (e) { console.error("save", e); }
   }, []);
 
+  /* Contatore d'uso stimato (Gemini/Anthropic), non il saldo reale — vedi api/usage.js. */
+  const [usage, setUsage] = useState(null);
+  useEffect(() => {
+    if (!authed) return;
+    let vivo = true;
+    const load = () => api("/api/usage").then((j) => { if (vivo) setUsage(j); }).catch(() => {});
+    load();
+    const interval = setInterval(load, 45000);
+    return () => { vivo = false; clearInterval(interval); };
+  }, [authed]);
+
   /* ---------- attività ---------- */
   const addActivity = async () => {
     if (!form.title.trim() || !addFor) return;
@@ -787,7 +798,18 @@ export default function App() {
 
       <footer style={{ borderTop: `1px solid ${T.line}`, padding: "14px 24px", ...S.mono, fontSize: 9, color: T.grey, display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 6 }}>
         <span>Dal cielo al polso</span>
-        <button onClick={() => { localStorage.removeItem("dash-key"); window.location.reload(); }} style={{ background: "none", border: "none", cursor: "pointer", color: T.grey, ...S.mono, fontSize: 9, padding: 0 }}>Esci</button>
+        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          {usage && (
+            <span
+              title="Stima interna, non il saldo reale dell'account. Gemini si azzera a mezzanotte Pacifico (qui approssimato a UTC); Claude segue il mese solare."
+              style={{ display: "flex", gap: 10 }}
+            >
+              <span>Gemini {usage.gemini.count}/{usage.gemini.cap} oggi</span>
+              <span>Claude ~${usage.anthropic.costUsd.toFixed(2)} questo mese</span>
+            </span>
+          )}
+          <button onClick={() => { localStorage.removeItem("dash-key"); window.location.reload(); }} style={{ background: "none", border: "none", cursor: "pointer", color: T.grey, ...S.mono, fontSize: 9, padding: 0 }}>Esci</button>
+        </div>
       </footer>
     </div>
   );

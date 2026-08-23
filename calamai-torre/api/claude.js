@@ -1,4 +1,6 @@
+import { kv } from "@vercel/kv";
 import { checkAuth } from "./_auth.js";
+import { USAGE_KEY } from "./usage.js";
 
 /* ============================================================
    Motore LLM: Gemini (gratuito) prioritario, Anthropic a
@@ -14,6 +16,30 @@ import { checkAuth } from "./_auth.js";
    ============================================================ */
 
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+
+/* Registrazione dell'uso stimato (vedi api/usage.js per il dettaglio).
+   Best-effort: se la scrittura fallisce non deve far fallire la risposta
+   all'utente, la contabilità è un'aggiunta, non il cuore della funzione. */
+async function recordGeminiCall() {
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const usage = (await kv.get(USAGE_KEY)) || {};
+    const g = usage.gemini?.day === today ? usage.gemini : { day: today, count: 0 };
+    await kv.set(USAGE_KEY, { ...usage, gemini: { day: today, count: g.count + 1 } });
+  } catch (e) { console.error("[claude] registrazione uso Gemini fallita:", e.message); }
+}
+
+async function recordAnthropicUsage(inputTokens, outputTokens) {
+  try {
+    const month = new Date().toISOString().slice(0, 7);
+    const usage = (await kv.get(USAGE_KEY)) || {};
+    const a = usage.anthropic?.month === month ? usage.anthropic : { month, inputTokens: 0, outputTokens: 0 };
+    await kv.set(USAGE_KEY, {
+      ...usage,
+      anthropic: { month, inputTokens: a.inputTokens + (inputTokens || 0), outputTokens: a.outputTokens + (outputTokens || 0) },
+    });
+  } catch (e) { console.error("[claude] registrazione uso Anthropic fallita:", e.message); }
+}
 
 async function callGemini(prompt, useSearch, maxTokens) {
   const body = {
@@ -43,6 +69,7 @@ async function callGemini(prompt, useSearch, maxTokens) {
     .join("\n");
   if (!text) throw new Error("Gemini: risposta senza testo");
 
+  await recordGeminiCall();
   return text;
 }
 
@@ -84,6 +111,8 @@ async function callAnthropic(prompt, useSearch, maxTokens) {
     err.errorType = data.error.type;
     throw err;
   }
+
+  await recordAnthropicUsage(data.usage?.input_tokens, data.usage?.output_tokens);
 
   return (data.content || [])
     .filter((c) => c.type === "text")

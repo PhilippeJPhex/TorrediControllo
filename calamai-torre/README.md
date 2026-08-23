@@ -46,6 +46,10 @@ npm install
 vercel dev   # serve frontend + API insieme (richiede vercel CLI e le env in .env)
 ```
 
+## Contatore d'uso (footer)
+
+In basso a destra: richieste Gemini di oggi (su 1500/giorno, tetto del tier gratuito) e costo Anthropic stimato del mese, calcolato dai token realmente usati a tariffa pubblica ($2/M input, $10/M output). **Non è il saldo reale dell'account** — né Anthropic né Gemini espongono un saldo interrogabile con una chiave API normale, solo dashboard web (console.anthropic.com, aistudio.google.com). Il reset di Gemini è approssimato: calcolato in UTC, quello vero di Google è a mezzanotte Pacifico.
+
 ## Sicurezza
 
 - Repo privato, sempre.
