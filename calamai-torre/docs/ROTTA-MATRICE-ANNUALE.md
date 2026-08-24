@@ -1,6 +1,8 @@
 # Rotta — Matrice: tutti gli esempi e un anno di calendario
 
-Riferimento operativo per riempire la Matrice (7 Pilastri × 6 Lenti = 42 caselle). Prima parte: un esempio concreto per ognuna delle 42 combinazioni possibili. Seconda parte: una proposta di calendario su 12 mesi che le distribuisce rispettando il raffreddamento di 365 giorni (nessuna casella si ripete nell'anno).
+Riferimento per riempire la Matrice (7 Pilastri × 6 Lenti = 42 caselle). Prima parte: un esempio per ognuna delle 42 combinazioni. Seconda parte: una proposta di calendario su 12 mesi che le distribuisce rispettando il raffreddamento di 365 giorni.
+
+Le sei Digressioni (L6) qui sotto seguono la regola definita in `ROTTA-GUIDA.md` §3: ogni tema esterno chiude con un aggancio esplicito a Calamai. Nessuna diventa un contenuto di cultura generale fine a sé stesso.
 
 ---
 
@@ -15,7 +17,7 @@ Riferimento operativo per riempire la Matrice (7 Pilastri × 6 Lenti = 42 casell
 | L3 Voce terza | Il fornitore che recupera i dischi di turbina racconta da dove arrivano |
 | L4 Archivio | Come si sceglieva il materiale nei primi prototipi, prima del protocollo attuale |
 | L5 Obiezione | "Non è solo acciaio riciclato spacciato per aeronautico?" — confronto con la lega originale |
-| L6 Digressione | Cosa succede a un disco di turbina dismesso che non diventa un orologio |
+| L6 Digressione | Cosa succede a un disco di turbina dismesso che non diventa un orologio — e perché in Calamai quello scarto trova invece una seconda vita |
 
 ### P2 — Processo
 
@@ -26,7 +28,7 @@ Riferimento operativo per riempire la Matrice (7 Pilastri × 6 Lenti = 42 casell
 | L3 Voce terza | Il fonditore racconta come riconosce quando la lega è pronta |
 | L4 Archivio | Come si lavorava prima di adottare la microfusione a cera persa |
 | L5 Obiezione | "Perché la fusione e non una barra lavorata dal pieno?" |
-| L6 Digressione | La microfusione a cera persa nell'artigianato toscano, fuori dall'orologeria |
+| L6 Digressione | La microfusione a cera persa nell'artigianato toscano, fuori dall'orologeria — la stessa tecnica che Calamai porta nella fusione delle casse |
 
 ### P3 — Persone
 
@@ -37,7 +39,7 @@ Riferimento operativo per riempire la Matrice (7 Pilastri × 6 Lenti = 42 casell
 | L3 Voce terza | Un cliente racconta l'incontro con Francesco al ritiro dell'orologio |
 | L4 Archivio | Giosuè Calamai, la prima generazione: foto e storia |
 | L5 Obiezione | "Un microbrand a conduzione familiare può garantire assistenza nel tempo?" |
-| L6 Digressione | Cosa fanno Francesco e Manfredi quando non lavorano l'acciaio: il volo |
+| L6 Digressione | Cosa fanno Francesco e Manfredi quando non lavorano l'acciaio: il volo — la stessa passione da cui nasce il brand |
 
 ### P4 — Archivio
 
@@ -48,7 +50,7 @@ Riferimento operativo per riempire la Matrice (7 Pilastri × 6 Lenti = 42 casell
 | L3 Voce terza | Un pilota o un tecnico aeronautico commenta un pezzo d'archivio |
 | L4 Archivio | Perché il nome G50, se non era il migliore della sua serie |
 | L5 Obiezione | "Raccontare aerei militari non stona con un prodotto quotidiano?" |
-| L6 Digressione | Storia generale del Panavia Tornado o dell'F-104, senza nominare Calamai |
+| L6 Digressione | Storia del Panavia Tornado o dell'F-104 — i velivoli da cui arriva il materiale — raccontata per far capire cosa rappresentano prima di diventare un orologio |
 
 ### P5 — Metodo
 
@@ -59,7 +61,7 @@ Riferimento operativo per riempire la Matrice (7 Pilastri × 6 Lenti = 42 casell
 | L3 Voce terza | Un cliente racconta l'esperienza del conto visione |
 | L4 Archivio | Come è cambiata la politica di vendita dai primi ordini a oggi |
 | L5 Obiezione | "Nessun deposito, nessuna garanzia richiesta: non è rischioso per voi?" |
-| L6 Digressione | Come funziona il "conto visione" nel mondo dell'arte o dell'antiquariato |
+| L6 Digressione | Come funziona il "conto visione" nel mondo dell'arte o dell'antiquariato — lo stesso principio di fiducia che regola le vendite Calamai |
 
 ### P6 — Prodotto
 
@@ -70,7 +72,7 @@ Riferimento operativo per riempire la Matrice (7 Pilastri × 6 Lenti = 42 casell
 | L3 Voce terza | Recensione di un rivenditore o della stampa su una variante specifica |
 | L4 Archivio | Differenze tra il primo G50 e la versione attuale |
 | L5 Obiezione | "È solo un assemblatore, il movimento non è vostro" |
-| L6 Digressione | Tendenze di design nell'orologeria da microbrand, senza citare Calamai |
+| L6 Digressione | Tendenze di design nell'orologeria da microbrand — il contesto da cui si distinguono, per contrasto, le scelte fatte da Calamai |
 
 ### P7 — Mondo
 
@@ -81,13 +83,13 @@ Riferimento operativo per riempire la Matrice (7 Pilastri × 6 Lenti = 42 casell
 | L3 Voce terza | Un artigiano fiesolano di un altro mestiere racconta il proprio lavoro |
 | L4 Archivio | La tradizione artigiana di Fiesole prima del brand |
 | L5 Obiezione | "Cosa c'entra la cultura aeronautica con l'artigianato toscano?" |
-| L6 Digressione | Cultura aeronautica generale (piloti, aerei storici), senza riferimenti al prodotto |
+| L6 Digressione | Cultura aeronautica generale (piloti, aerei storici) — il mondo da cui nasce l'ispirazione per ogni referenza Calamai |
 
 ---
 
 ## 2. Proposta di calendario su 12 mesi
 
-Regola di base: **non ogni settimana produce una casella nuova in Matrice.** Solo i contenuti pensati come argomento+angolo dedicato (soprattutto il PERCHÉ del mese) occupano una casella. Rapporti di Volo e Officina, nella maggior parte dei mesi, restano contenuto informale — reale e valido, ma non tracciato come nuova combinazione. Questo calendario usa 30 delle 42 caselle nel primo anno: le altre 12 restano di riserva per il secondo anno o per contenuti extra.
+Regola di base: non ogni settimana produce una casella nuova in Matrice. Solo i contenuti pensati come argomento+angolo dedicato (soprattutto il PERCHÉ del mese) occupano una casella. Rapporti di Volo e Officina restano per lo più contenuto informale — reale e valido, ma non tracciato come nuova combinazione. Questo calendario usa 30 delle 42 caselle nel primo anno: le altre 12 restano di riserva per il secondo anno o per contenuti extra.
 
 I due eventi reali di fonderia (colata) sono posizionati a Marzo e Settembre, in linea con la cadenza reale di 2-3 lanci l'anno.
 
@@ -112,4 +114,4 @@ Restano libere per il secondo anno o per riempire buchi imprevisti: P2×L2, P2×
 
 ### Come si aggiorna questo calendario
 
-Non è un piano rigido: quando la Matrice segnala una casella diversa come più utile (es. una domanda dal quaderno spinge verso un'obiezione non prevista qui), si sostituisce liberamente. La regola fissa è solo una: mai due contenuti tracciati sulla stessa casella entro 365 giorni.
+Non è un piano rigido: quando la Matrice segnala una casella diversa come più utile (es. una domanda dal quaderno spinge verso un'obiezione non prevista qui), si sostituisce liberamente. Unica regola fissa: mai due contenuti tracciati sulla stessa casella entro 365 giorni.
