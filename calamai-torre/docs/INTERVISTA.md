@@ -117,6 +117,97 @@ La famiglia che vale di più: dichiarare un limite prima che lo scopra un client
 
 ---
 
+## Materiale raccolto da altre interviste pubbliche
+
+Quattro interviste YouTube a Francesco, già online, riascoltate per trovare asset aggiuntivi con lo stesso metodo. Fonti citate con sigla:
+
+| Sigla | Titolo | Canale |
+|---|---|---|
+| V1 | Intervista al fondatore di Orologi Calamai | (giro del mondo dell'orologeria) |
+| V2 | Intervista con Francesco Calamai — Baselworld | Orologi Calamai |
+| V3 | Francesco Calamai e i segreti degli orologi | Contatori del tempo |
+| V4 | Intervista Francesco Calamai — puntata speciale | My Watches Italia |
+
+### A — Fisici
+
+| Asset | Dove si trova | Chi conferma | Livello |
+|---|---|---|---|
+| Lo "sbozzo" della cassa del nuovo GMT, mostrato a camera appena uscito dalla colata | V3 | Francesco | V1 — mostrato in video, riprendibile in sede |
+| Il "libro Archivio": un volume fisico che Francesco tiene in casa/sede con la storia del brand, da cui legge a voce una citazione sul tempo | V4 | Francesco | V1 — oggetto fisico, fotografabile |
+| Modellino di aeroplano costruito da Aldo (meccanico di famiglia, oggi scomparso) per Francesco da bambino, ancora conservato | V4 | Francesco | V2 — aneddoto personale, oggetto da verificare se ancora reperibile |
+| "India Alfa 272": orologio personale a carica manuale, pezzo unico, regalo di moglie e figlio per i 70 anni di Francesco | V4 | Francesco | V1 — mostrato in video |
+
+### B — Documentali
+
+| Asset | Dove si trova | Chi conferma | Livello |
+|---|---|---|---|
+| Calamai è fornitore ufficiale dell'Aeronautica Militare Italiana; l'accordo per le edizioni riservate al personale navigante è stato firmato e ripreso in video | V2, V4 | Francesco; verificare se il girato dell'accordo è recuperabile | V2 — dichiarato, prova su richiesta |
+| Circa 8 mesi impiegati per ottenere tutte le certificazioni COSC dei primi movimenti | V1 | Francesco | V2 — dato dichiarato, nessun documento citato in video |
+| Aggiornamento qualitativo delle casse (lunetta avvitata, componenti lucidati e avvitati) costa circa 55 euro in più a cassa, sui soli costi vivi di produzione | V3 | Francesco | V2 — cifra dichiarata a voce |
+| Cassa testata a 10 ATM di resistenza all'acqua, dichiarata prudenzialmente a 5 ATM | V3 | Francesco | V2 — dato tecnico dichiarato |
+| Nuovo GMT: materiale dalla turbina di un elicottero NH500 della Guardia di Finanza; commessa ufficiale del corpo per il proprio 250° anniversario | V3 | Francesco | V2 — dichiarato, verificabile con la Guardia di Finanza |
+| Squadra di circa 10 persone dietro produzione e presenza in fiera | V4 | Francesco | V3 — cifra indicativa, non un documento |
+| Ogni colata di fusione produce 12 sbozzi di cassa | V3 | Francesco | V1 — mostrato in video |
+
+### C — Umani
+
+| Asset | Dove si trova | Chi conferma | Livello |
+|---|---|---|---|
+| L'idea di usare un materiale aeronautico per la cassa, invece di un materiale qualsiasi, è nata anche da un suggerimento del figlio di Francesco | V1 | Francesco; il figlio da confermare di persona | V3 — si aggiunge al punto già aperto sul nome del figlio |
+| Francesco è lui stesso un pilota privato ("piccolo pilota, la domenica") | V2 | Francesco | V2 — dichiarato, verificabile con brevetto |
+| Il padre di Francesco, pilota da caccia, avrebbe combattuto nella guerra di Spagna e nella Seconda Guerra Mondiale | V4 | Francesco | V3/V4 — affermazione storica importante, da NON pubblicare senza verifica documentale (reparto, battaglie, eventuali riconoscimenti) |
+| Aldo, meccanico di famiglia oggi scomparso, costruì a Francesco un modellino di aeroplano da bambino | V4 | Francesco | V3 — aneddoto personale |
+| Un cliente-recensore (Michael, canale My Watches Italia) racconta di essersi commosso fino alle lacrime ricevendo in prova un MK4 | V4 | Michael, in video | V1 — dichiarazione diretta in video, con permesso già implicito nella pubblicazione |
+
+### D — Procedurali
+
+| Asset | Dove si trova | Chi conferma | Livello |
+|---|---|---|---|
+| Rapporto diretto con ogni fornitore della filiera (chi fa i movimenti, chi assembla, chi fa cinturini e casse) invece di un produttore chiavi in mano | V1 | Francesco | V2 — dichiarato, coerente con quanto già noto su conto visione |
+| Nel 2022 fermata la produzione per un problema sulle casse MK4; reingegnerizzazione completa con un ingegnere esterno dedicato, circa 4 giorni di lavoro assieme al tecnico interno | V3 | Francesco | V1 — racconto dettagliato in video, buon materiale per Test 4 (Obiezione) |
+| Il bilanciere del movimento è ora fissato con due alette stampate nella cassa, non più con una vite nel movimento: evita la rottura della filettatura sotto le accelerazioni verticali (rilevante per piloti militari) | V3 | Francesco | V1 — spiegato in dettaglio tecnico in video |
+| Distribuzione scelta: vendita diretta più rete selezionata di gioiellerie indipendenti, mai boutique monomarca — l'acquisto di gioielleria è più emotivo/relazionale di un acquisto online | V2 | Francesco | V2 — motivazione dichiarata |
+| Il bracciale va progettato insieme alla cassa fin dall'inizio: può modificare il disegno della cassa stessa, non è un accessorio aggiunto dopo | V3 | Francesco | V2 — dichiarato con esempio concreto |
+
+### E — Terzi
+
+| Asset | Dove si trova | Chi conferma | Livello |
+|---|---|---|---|
+| Sandro Fratini, tra i più noti collezionisti di orologeria al mondo, possiede un Calamai (variante "Cono Verde") | V1 | Francesco, in video | V2 — dichiarato, verificabile col collezionista |
+| Forte interesse di collezionisti giapponesi e di Hong Kong al primo Baselworld di Calamai | V2 | Francesco | V3 — impressione riportata, non un dato di vendita |
+| Rivenditori storici citati: Fratelli Piccini (Firenze) e un punto vendita a Cortina d'Ampezzo, oltre a rivenditori a Ginevra e New York | V2 | Francesco | V2 — nomi da riverificare: la trascrizione automatica di alcuni nomi esteri è incerta |
+| Richieste ricevute da piloti/appassionati in Vietnam | V4 | Francesco | V3 — aneddoto, nessun riscontro documentale citato |
+| Davide Cecchini (recensore di settore) descrive Francesco come "un uomo d'altri tempi" | V4 | Riportato da Francesco/interlocutore in video | V2 — citazione di terzi riportata in video pubblico |
+
+### F — Prodotto
+
+| Asset | Dove si trova | Chi conferma | Livello |
+|---|---|---|---|
+| Quadrante a doppio strato (due dischi sovrapposti, non incollati) per ottenere una stampa a colori più netta — usato anche sul quadrante "Panda" dell'edizione riservata ai piloti | V1, V4 | Francesco | V1 — spiegato e mostrato in macro in video |
+| Corona leggermente incassata nella cassa, senza guardie stile Rolex: compromesso dichiarato tra robustezza e disegno originale | V1 | Francesco | V1 — verificabile sul prodotto |
+| Il contatore dei 15 minuti sul cronografo è pensato per il calcolo carburante/tempo in volo (dead reckoning), non una scelta estetica | V1, V4 | Francesco | V1 — spiegazione tecnica dettagliata in video |
+| Nuovo GMT in sviluppo: calibro Sellita SW330, cassa da 39 mm | V3 | Francesco | V2 — specifiche dichiarate, non ancora in produzione al momento del video |
+| Lunetta avvitata (non più a pressione): elimina gioco e rumore metallico tra lunetta e ghiera interna | V3 | Francesco | V1 — differenza mostrata e sentita in video |
+
+### G — Limiti
+
+| Asset | Dove si trova | Chi conferma | Livello |
+|---|---|---|---|
+| La cassa non può diventare monoblocco: il materiale delle turbine contiene zinco, che a contatto prolungato con la pelle può dare irritazioni — per questo il fondello resta a vite | V3 | Francesco | V1 — spiegazione tecnica precisa in video |
+| Su circa 100 cronografi consegnati, una decina sono tornati per rotture: 2 per il movimento, 8 per componenti della cassa — dato all'origine della reingegnerizzazione 2022 | V3 | Francesco | V2 — dato dichiarato a voce; da trattare con cura in copy, è un numero sensibile anche se onesto |
+| Variazione di colore tra lotti diversi di quadrante: Francesco dichiara di centrare il colore desiderato "al 99%, quasi al 90%" | V1 | Francesco | V2 — limite di processo riconosciuto apertamente |
+| Il cinturino integrato in acciaio è realizzato in Cina su disegno proprio, non in Svizzera: un fornitore svizzero avrebbe chiesto circa 400 CHF a cinturino più 10.000 CHF di attrezzaggio per soli 300 pezzi, insostenibile alla scala Calamai | V3 | Francesco | V1 — cifre dichiarate in video, buon esempio di Test 4 (Obiezione) già risposto |
+| Scelta di restare focalizzati solo sull'orologio aeronautico, senza espandersi su altri segmenti, per non perdere lucidità come piccola azienda | V4 | Francesco | V1 — dichiarato esplicitamente |
+
+### Da verificare prima di pubblicare
+
+- Il servizio militare del padre di Francesco (guerra di Spagna, Seconda Guerra Mondiale): reparto, battaglie, eventuali documenti o riconoscimenti — è un'affermazione storica seria, non un aneddoto qualunque.
+- Nome esatto della fonderia che esegue la microfusione a cera persa, con presunto passato nella Formula 1: la trascrizione automatica del nome non è affidabile.
+- Numero esatto della serie limitata MK3: un video cita 200 pezzi, un altro (più circostanziato) cita 299 — va chiarito quale sia corretto prima di riusarlo in un contenuto.
+- Ortografia esatta dei rivenditori esteri citati nell'intervista Baselworld (Ginevra, New York): la trascrizione automatica di alcuni nomi propri è incerta.
+
+---
+
 ## Materiale di posizionamento raccolto (non asset, copy pronta)
 
 Frasi dal video, già inserite come esempi reali in `ROTTA-GUIDA.md` dove pertinente:
@@ -124,6 +215,9 @@ Frasi dal video, già inserite come esempi reali in `ROTTA-GUIDA.md` dove pertin
 - "Un orologio deve avere una storia vera, non una storia presa in prestito." — usata come esempio del Test 2 (Inverso).
 - "La bellezza è soggettiva, la qualità è oggettiva." — gancio per contenuti P6 Prodotto, non ancora assegnato a un topic.
 - "Ogni G50 ha viaggiato ben oltre la velocità del suono." — tagline pronta per P1×L2 o P2×L2.
+- "Il profitto non è il motore dell'azienda, ma l'olio del motore." — ripetuta con parole simili in più interviste (V1, V4): valore consolidato, non un'uscita isolata.
+- "Chi arriva in cima alla montagna smette di scavare; chi è ancora in marcia continua a innovare." — V1, buon gancio per contenuti P6/P5.
+- Il passaggio letto dal libro Archivio sul significato del tempo per un pilota (V4) — da valutare per una pagina "Filosofia" del sito o per un Hangar (L6), testo già scritto e pronto.
 
 ## Dopo l'intervista: dai fatti raccolti agli asset in Rotta
 
