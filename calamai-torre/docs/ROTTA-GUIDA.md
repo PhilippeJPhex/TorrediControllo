@@ -45,6 +45,7 @@ Un asset di famiglia G non è un difetto: è un limite reale, dichiarato prima c
 | Il movimento non è prodotto internamente | Lo dichiara per primo il brand, spiegando cosa fa internamente: cassa, finitura, assemblaggio |
 | Team piccolo, tempi non industriali | Giustifica il conto visione e i tempi reali, invece di far scoprire il ritardo al cliente |
 | Nessuna rete diffusa di rivenditori | Motiva la vendita diretta come scelta, non come ripiego |
+| Un solo maestro orologiaio assembla ogni pezzo | Lo dichiara il brand come garanzia di cura — ma va detto anche cosa succede ai tempi di consegna se il maestro è assente, prima che lo chieda un cliente |
 
 **Domanda guida per trovarli:** cosa scoprirebbe un cliente scettico se indagasse per un'ora, e noi non glielo avessimo già detto? Quella è la lista da cercare per prima.
 
@@ -140,7 +141,7 @@ Verifica che ci sia almeno un elemento misurabile: un numero, una data, un nome 
 
 Verifica che il valore dichiarato sia una scelta reale, non un'ovvietà universale. Metodo: si immagina il contrario del valore. Se il contrario è assurdo — nessun brand lo direbbe mai — il valore originale è uno slogan vuoto, non una scelta.
 
-- ✅ "Un oggetto deve poter dimostrare ciò che dichiara, non chiedere di essere creduto." Il contrario — chiedere fiducia sulla parola, senza prova — è un modo di lavorare reale che molti brand adottano. È un'alternativa concreta, quindi il valore di partenza è una scelta vera.
+- ✅ "Un orologio deve avere una storia vera, non una storia presa in prestito." — Francesco Calamai. Il contrario — una storia presa in prestito, raccontata come fosse propria — è esattamente ciò che fanno i brand che comprano un movimento e vendono un'eredità che non hanno. È un'alternativa reale, quindi il valore di partenza è una scelta vera, non uno slogan.
 - ❌ "Ci mettiamo qualità in ogni pezzo." Il contrario — scarsa qualità — è impensabile: il valore non distingue nulla.
 
 Parole come "qualità", "passione", "eccellenza", "cura", "amore", "unicità", "tradizione" fanno fallire il test quasi sempre.
@@ -149,7 +150,7 @@ Parole come "qualità", "passione", "eccellenza", "cura", "amore", "unicità", "
 
 Verifica che il campo "Target" descriva una postura verso il mondo, non un dato demografico. Il test respinge esplicitamente età, genere, reddito, fascia di popolazione.
 
-- ✅ "Chi ha imparato a diffidare delle storie di marca e verifica prima di comprare." — un atteggiamento.
+- ✅ "Chi non cerca di apparire, ma fa della ricerca personale un'espressione della propria individualità." — Francesco Calamai, target dichiarato di un G50: un atteggiamento, non un profilo anagrafico.
 - ❌ "Uomo, 35-50 anni, reddito medio-alto." — una scheda anagrafica: bloccato sempre.
 
 ### Test 4 — Obiezione

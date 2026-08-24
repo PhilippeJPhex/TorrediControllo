@@ -12,7 +12,7 @@ Le sei Digressioni (L6) qui sotto seguono la regola definita in `ROTTA-GUIDA.md`
 
 | Lente | Esempio concreto |
 |---|---|
-| L1 Cronaca | Arrivo in officina di un nuovo lotto di dischi di turbina da lavorare |
+| L1 Cronaca | Arrivo in sede di un nuovo lotto di dischi di turbina da lavorare |
 | L2 Dettaglio | Macro del numero di matricola inciso sul fondello |
 | L3 Voce terza | Il fornitore che recupera i dischi di turbina racconta da dove arrivano |
 | L4 Archivio | Come si sceglieva il materiale nei primi prototipi, prima del protocollo attuale |
@@ -34,7 +34,7 @@ Le sei Digressioni (L6) qui sotto seguono la regola definita in `ROTTA-GUIDA.md`
 
 | Lente | Esempio concreto |
 |---|---|
-| L1 Cronaca | Una giornata di Francesco in officina questa settimana |
+| L1 Cronaca | Una giornata di Francesco in sede questa settimana |
 | L2 Dettaglio | Le mani di Manfredi che regolano un movimento |
 | L3 Voce terza | Un cliente racconta l'incontro con Francesco al ritiro dell'orologio |
 | L4 Archivio | Giosuè Calamai, la prima generazione: foto e storia |
@@ -100,7 +100,7 @@ I due eventi reali di fonderia (colata) sono posizionati a Marzo e Settembre, in
 | Marzo | **P2×L1** — colata a cera persa (evento) | **P6×L3** — recensione rivenditore | Evento fonderia (coincide col PERCHÉ del mese) | **P2×L6** — microfusione nell'artigianato toscano |
 | Aprile | **P5×L5** — "nessuna garanzia, non è rischioso?" | Informale | Informale | **P5×L6** — parallelo col conto visione nell'arte |
 | Maggio | **P4×L4** — perché il nome G50 | **P5×L3** — cliente racconta il conto visione | Informale | **P7×L6** — cultura aeronautica generale |
-| Giugno | **P3×L1** — una giornata di Francesco in officina | Informale | Informale | **P3×L6** — Francesco e Manfredi quando non lavorano l'acciaio |
+| Giugno | **P3×L1** — una giornata di Francesco in sede | Informale | Informale | **P3×L6** — Francesco e Manfredi quando non lavorano l'acciaio |
 | Luglio | **P7×L5** — "cosa c'entra l'aeronautica con l'artigianato?" | **P1×L3** — il fornitore dei dischi di turbina racconta | Informale | **P1×L4** — come si sceglieva il materiale nei primi prototipi |
 | Agosto | **P1×L5** — "è solo acciaio riciclato spacciato per aeronautico?" | Informale | Informale | **P4×L6** — storia del Panavia Tornado / F-104 |
 | Settembre | **P2×L3** — il fonditore racconta la seconda colata dell'anno | Informale (coincide con l'evento) | Evento fonderia (coincide col PERCHÉ del mese) | **P6×L6** — tendenze di design nei microbrand |
