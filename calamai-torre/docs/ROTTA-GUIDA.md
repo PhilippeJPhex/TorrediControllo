@@ -44,7 +44,6 @@ Un asset di famiglia G non è un difetto: è un limite reale, dichiarato prima c
 |---|---|
 | Il movimento non è prodotto internamente | Lo dichiara per primo il brand, spiegando cosa fa internamente: cassa, finitura, assemblaggio |
 | Team piccolo, tempi non industriali | Giustifica il conto visione e i tempi reali, invece di far scoprire il ritardo al cliente |
-| Nessuna rete diffusa di rivenditori | Motiva la vendita diretta come scelta, non come ripiego |
 | Un solo maestro orologiaio assembla ogni pezzo | Lo dichiara il brand come garanzia di cura — ma va detto anche cosa succede ai tempi di consegna se il maestro è assente, prima che lo chieda un cliente |
 
 **Domanda guida per trovarli:** cosa scoprirebbe un cliente scettico se indagasse per un'ora, e noi non glielo avessimo già detto? Quella è la lista da cercare per prima.
@@ -95,7 +94,9 @@ I pilastri sono i sette territori di contenuto del brand. Ogni micro topic appar
 | P4 | Archivio | Giosuè, i velivoli d'origine, documenti storici |
 | P5 | Metodo | Conto visione, contratto, assistenza, limiti commerciali dichiarati |
 | P6 | Prodotto | Referenze, design, specifiche tecniche, cosa il prodotto non è |
-| P7 | Mondo | Cultura aeronautica e artigiana, senza nominare Calamai |
+| P7 | Mondo | Cultura aeronautica in senso ampio — piloti, mondo del volo, storia dell'aviazione militare — non necessariamente legata al prodotto specifico |
+
+P7 non è un contenitore per "tutto ciò che è toscano" o "tutto ciò che è artigianale": è cultura aeronautica, punto. L'artigianato toscano ha già casa naturale in P2 Processo, dove la tecnica — la microfusione a cera persa — è quella realmente usata da Calamai, non un mestiere qualunque della zona scelto per riempire una casella.
 
 Il pilastro risponde a "di cosa sto parlando". La lente risponde a "come lo sto raccontando".
 

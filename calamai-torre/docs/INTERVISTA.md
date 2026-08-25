@@ -42,20 +42,16 @@ Persone con un nome che parlano in prima persona. La famiglia più difficile da 
 
 **A entrambi:**
 4. Chi altro, fuori dalla famiglia — fornitore, fonditore, artigiano collaboratore — ha una storia che meriterebbe di essere raccontata da lui in prima persona?
-5. Giosuè: cosa sapete di lui che non è ancora stato scritto da nessuna parte?
+5. Giosuè, il padre pilota: cosa sapete di lui che non è ancora stato scritto da nessuna parte?
 
 **Raccolto — video intervista Francesco:**
 
 | Asset | Dove si trova | Chi conferma | Livello |
 |---|---|---|---|
 | Origine del brand: nel 2008 Francesco cede la sua azienda del settore alimentare e unisce due passioni, aerei e orologi — "romantica e audace avventura" | Video-intervista Francesco | Francesco | V1 — dichiarato in video |
-| Padre di Francesco pilota da caccia, gioventù spericolata, "ogni volo un salto nel buio" — radice personale del legame col volo | Video-intervista Francesco | Francesco | V2/V3 — aneddoto personale, nessun documento a corredo |
-| Citazione riportata del figlio: "i miei orologi sono vivi, perché hanno un cuore" | Video-intervista Francesco | Francesco (riporta); il figlio da confermare di persona | V3 finché il figlio non la conferma in prima persona |
+| Padre di Francesco pilota da caccia, gioventù spericolata, "ogni volo un salto nel buio" — radice personale del legame col volo. Confermato: è Giosuè, già citato in P4 Archivio come prima generazione | Video-intervista Francesco | Francesco | V2 — aneddoto personale confermato, nessun documento fotografico/d'archivio ancora allegato |
+| Citazione del figlio di Francesco, Manfredi: "i miei orologi sono vivi, perché hanno un cuore" | Video-intervista Francesco | Francesco (riporta); autore confermato: Manfredi | V2 — utilizzabile come Voce Terza (L3) con nome; per V1 serve che Manfredi la ripeta in prima persona |
 | Target dichiarato a voce: "dedico l'orologio a chi non cerca di apparire ma fa della ricerca personale un'espressione della propria individualità" | Video-intervista Francesco | Francesco | V1 — citazione diretta, già in uso come esempio Test 3 in `ROTTA-GUIDA.md` |
-
-**Da verificare prima di trattarli come confermati:**
-- Il padre pilota è Giosuè, il nome già usato in P4 Archivio ("Giosuè Calamai, la prima generazione")? Il video non lo dice esplicitamente — collegamento da confermare con Francesco, non da assumere.
-- Il figlio della citazione "hanno un cuore" — Manfredi? Da confermare per poterlo usare come Voce Terza (L3) con nome.
 
 ## D — Procedurali
 
@@ -106,7 +102,7 @@ La famiglia che vale di più: dichiarare un limite prima che lo scopra un client
 1. Cosa scoprirebbe un cliente scettico se indagasse per un'ora sul brand, e voi non gliel'aveste già detto?
 2. Il movimento non è prodotto internamente: come lo spieghereste a chi lo scopre da solo e si sente ingannato?
 3. Cosa non può garantire oggi il brand che un cliente potrebbe aspettarsi da un marchio più grande — tempi di consegna, rete di assistenza, disponibilità di pezzi di ricambio?
-4. C'è una scelta commerciale (vendita diretta, conto visione, nessun rivenditore fisico) che qualcuno potrebbe leggere come un limite prima di capirne il vantaggio?
+4. C'è una scelta commerciale (vendita diretta, conto visione, rete di rivenditori ancora piccola rispetto ai grandi marchi) che qualcuno potrebbe leggere come un limite prima di capirne il vantaggio?
 5. Se doveste scrivere oggi la pagina "i nostri limiti" del sito, cosa ci mettereste per primo?
 
 **Raccolto — video intervista Francesco:**
@@ -135,7 +131,7 @@ Quattro interviste YouTube a Francesco, già online, riascoltate per trovare ass
 | Lo "sbozzo" della cassa del nuovo GMT, mostrato a camera appena uscito dalla colata | V3 | Francesco | V1 — mostrato in video, riprendibile in sede |
 | Il "libro Archivio": un volume fisico che Francesco tiene in casa/sede con la storia del brand, da cui legge a voce una citazione sul tempo | V4 | Francesco | V1 — oggetto fisico, fotografabile |
 | Modellino di aeroplano costruito da Aldo (meccanico di famiglia, oggi scomparso) per Francesco da bambino, ancora conservato | V4 | Francesco | V2 — aneddoto personale, oggetto da verificare se ancora reperibile |
-| "India Alfa 272": orologio personale a carica manuale, pezzo unico, regalo di moglie e figlio per i 70 anni di Francesco | V4 | Francesco | V1 — mostrato in video |
+| "India Alfa 272": orologio personale a carica manuale, pezzo unico, regalo di moglie e di Manfredi per i 70 anni di Francesco | V4 | Francesco | V1 — mostrato in video |
 
 ### B — Documentali
 
@@ -153,7 +149,7 @@ Quattro interviste YouTube a Francesco, già online, riascoltate per trovare ass
 
 | Asset | Dove si trova | Chi conferma | Livello |
 |---|---|---|---|
-| L'idea di usare un materiale aeronautico per la cassa, invece di un materiale qualsiasi, è nata anche da un suggerimento del figlio di Francesco | V1 | Francesco; il figlio da confermare di persona | V3 — si aggiunge al punto già aperto sul nome del figlio |
+| L'idea di usare un materiale aeronautico per la cassa, invece di un materiale qualsiasi, è nata anche da un suggerimento di Manfredi | V1 | Francesco | V2 — confermato che il figlio in questione è Manfredi |
 | Francesco è lui stesso un pilota privato ("piccolo pilota, la domenica") | V2 | Francesco | V2 — dichiarato, verificabile con brevetto |
 | Il padre di Francesco, pilota da caccia, avrebbe combattuto nella guerra di Spagna e nella Seconda Guerra Mondiale | V4 | Francesco | V3/V4 — affermazione storica importante, da NON pubblicare senza verifica documentale (reparto, battaglie, eventuali riconoscimenti) |
 | Aldo, meccanico di famiglia oggi scomparso, costruì a Francesco un modellino di aeroplano da bambino | V4 | Francesco | V3 — aneddoto personale |
