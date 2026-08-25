@@ -78,11 +78,11 @@ Le sei Digressioni (L6) qui sotto seguono la regola definita in `ROTTA-GUIDA.md`
 
 | Lente | Esempio concreto |
 |---|---|
-| L1 Cronaca | Una fiera o un evento di artigianato toscano a cui hanno partecipato questo mese |
-| L2 Dettaglio | Un singolo gesto artigianale toscano, non legato all'orologio |
-| L3 Voce terza | Un artigiano fiesolano di un altro mestiere racconta il proprio lavoro |
-| L4 Archivio | La tradizione artigiana di Fiesole prima del brand |
-| L5 Obiezione | "Cosa c'entra la cultura aeronautica con l'artigianato toscano?" |
+| L1 Cronaca | Una fiera o un raduno aeronautico a cui hanno partecipato questo mese |
+| L2 Dettaglio | Un dettaglio del mondo del volo isolato dal contesto — es. il brevetto di pilota di Francesco, macro su un particolare da cockpit |
+| L3 Voce terza | Un pilota reale racconta il volo, non necessariamente legato a Calamai — un contatto dell'Aeronautica, o un pilota straniero che ha scritto al brand |
+| L4 Archivio | Storia generale dell'addestramento e del brevetto di volo in Italia, prima che esistesse il brand |
+| L5 Obiezione | "Perché legarsi così tanto ai piloti militari, se vendete anche a chi non vola?" — risposta: Francesco è lui stesso pilota privato, il prodotto nasce da un'esigenza vissuta, non presa in prestito |
 | L6 Digressione | Cultura aeronautica generale (piloti, aerei storici) — il mondo da cui nasce l'ispirazione per ogni referenza Calamai |
 
 ---
@@ -101,11 +101,11 @@ I due eventi reali di fonderia (colata) sono posizionati a Marzo e Settembre, in
 | Aprile | **P5×L5** — "nessuna garanzia, non è rischioso?" | Informale | Informale | **P5×L6** — parallelo col conto visione nell'arte |
 | Maggio | **P4×L4** — perché il nome G50 | **P5×L3** — cliente racconta il conto visione | Informale | **P7×L6** — cultura aeronautica generale |
 | Giugno | **P3×L1** — una giornata di Francesco in sede | Informale | Informale | **P3×L6** — Francesco e Manfredi quando non lavorano l'acciaio |
-| Luglio | **P7×L5** — "cosa c'entra l'aeronautica con l'artigianato?" | **P1×L3** — il fornitore dei dischi di turbina racconta | Informale | **P1×L4** — come si sceglieva il materiale nei primi prototipi |
+| Luglio | **P7×L5** — "perché legarsi così ai piloti militari?" | **P1×L3** — il fornitore dei dischi di turbina racconta | Informale | **P1×L4** — come si sceglieva il materiale nei primi prototipi |
 | Agosto | **P1×L5** — "è solo acciaio riciclato spacciato per aeronautico?" | Informale | Informale | **P4×L6** — storia del Panavia Tornado / F-104 |
 | Settembre | **P2×L3** — il fonditore racconta la seconda colata dell'anno | Informale (coincide con l'evento) | Evento fonderia (coincide col PERCHÉ del mese) | **P6×L6** — tendenze di design nei microbrand |
 | Ottobre | **P6×L2** — macro di un dettaglio di design | **P4×L3** — un pilota commenta un pezzo d'archivio | Informale | **P5×L4** — come è cambiata la politica di vendita |
-| Novembre | **P4×L5** — "raccontare aerei militari non stona?" | **P7×L3** — un artigiano fiesolano racconta il suo mestiere | Informale | **P7×L4** — la tradizione artigiana di Fiesole prima del brand |
+| Novembre | **P4×L5** — "raccontare aerei militari non stona?" | **P7×L3** — un pilota reale racconta il volo | Informale | **P7×L4** — storia del brevetto di volo in Italia, prima del brand |
 | Dicembre | **P3×L4** — Giosuè Calamai, la prima generazione | Informale — bilancio dell'anno coi contatti media | Informale | **P2×L4** — come si lavorava prima della microfusione |
 
 ### Le 12 caselle non usate nel primo anno
